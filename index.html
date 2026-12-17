@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vetri Vinayaga Express — Material 3 Expressive Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Material 3 Expressive Dynamic Tonal Palette (Light Mode) */
+      --m3-surface: #FAF8FF;
+      --m3-surface-low: #F3EFFA;
+      --m3-surface-container: #FFFFFF;
+      --m3-surface-high: #ECE6F6;
+      --m3-surface-highest: #E3DCF0;
+
+      --m3-primary: #2563EB;
+      --m3-on-primary: #FFFFFF;
+      --m3-primary-container: #D8E2FF;
+      --m3-on-primary-container: #001A41;
+
+      --m3-secondary: #6D28D9;
+      --m3-secondary-container: #EAD8FF;
+      --m3-on-secondary-container: #2A0054;
+
+      --m3-tertiary: #0F766E;
+      --m3-tertiary-container: #BCECE0;
+      --m3-on-tertiary-container: #00201B;
+
+      --m3-coral-container: #FFE0C2;
+      --m3-on-coral-container: #3E1C00;
+      --m3-error-container: #FFDAD6;
+      --m3-on-error-container: #410002;
+
+      --m3-on-surface: #1B1B1F;
+      --m3-on-surface-variant: #46464F;
+      --m3-outline-variant: rgba(199, 197, 208, 0.55);
+
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --emphasized: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; overflow-x: hidden;
+      background: var(--m3-surface); color: var(--m3-on-surface);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Material 3 Expressive Keyframes */
+    @keyframes m3Enter {
+      0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes m3Pop {
+      0% { opacity: 0; transform: scale(0.86); }
+      70% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes m3Float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+    @keyframes m3SpinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes m3WaveShift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-40px); }
+    }
+    @keyframes ping {
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .anim-enter { animation: m3Enter 0.42s var(--emphasized) both; }
+    .anim-pop { animation: m3Pop 0.44s var(--spring) both; }
+    .anim-float { animation: m3Float 5.5s ease-in-out infinite; }
+    .anim-spin-slow { animation: m3SpinSlow 28s linear infinite; }
+    .anim-wave { animation: m3WaveShift 1.6s linear infinite; }
+
+    /* M3 Adaptive App Shell: Left Navigation Rail + Content Stage */
+    .m3-shell { display: flex; min-height: 100vh; }
+    .m3-rail {
+      position: sticky; top: 0; height: 100vh; width: 92px; flex-shrink: 0;
+      background: var(--m3-surface-low); border-right: 1px solid var(--m3-outline-variant);
+      display: flex; flex-direction: column; align-items: center; padding: 16px 8px; gap: 18px;
+      z-index: 45;
+    }
+    .m3-main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    .m3-rail-fab {
+      width: 56px; height: 56px; border-radius: 18px; border: none; cursor: pointer;
+      background: var(--m3-primary-container); color: var(--m3-on-primary-container);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18);
+      transition: all 0.32s var(--spring);
+    }
+    .m3-rail-fab:hover { border-radius: 26px; transform: scale(1.06); background: #C2D5FF; }
+    .m3-rail-fab:active { transform: scale(0.93); border-radius: 14px; }
+
+    .m3-rail-items { display: flex; flex-direction: column; gap: 12px; width: 100%; align-items: center; }
+    .m3-rail-btn {
+      background: none; border: none; cursor: pointer; padding: 0; width: 76px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      color: var(--m3-on-surface-variant); font-family: inherit;
+    }
+    .m3-rail-pill {
+      width: 58px; height: 34px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.32s var(--spring);
+    }
+    .m3-rail-btn:hover .m3-rail-pill { background: rgba(37, 99, 235, 0.10); }
+    .m3-rail-btn.active .m3-rail-pill {
+      background: var(--m3-primary-container); color: var(--m3-on-primary-container);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.16);
+    }
+    .m3-rail-btn.active .m3-rail-lbl { color: var(--m3-on-primary-container); font-weight: 800; }
+    .m3-rail-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.01em; }
+
+    /* M3 Top App Bar (Tonal Light Mode) */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 248, 255, 0.86); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--m3-outline-variant);
+      padding-top: env(safe-area-inset-top);
+    }
+    .container { max-width: 1220px; width: 100%; margin: 0 auto; padding: 0 22px; }
+
+    /* Material 3 Surface Containment Ladder (Tonal Hierarchy, Minimal Borders) */
+    .card {
+      background: var(--m3-surface-container);
+      border-radius: 30px;
+      border: 1px solid rgba(227, 220, 240, 0.65);
+      box-shadow: 0 1px 3px rgba(27, 27, 31, 0.04), 0 8px 24px rgba(109, 40, 217, 0.03);
+      transition: transform 0.3s var(--emphasized), box-shadow 0.3s var(--emphasized);
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.08), 0 2px 8px rgba(27, 27, 31, 0.04);
+    }
+    .card-tonal-low {
+      background: var(--m3-surface-low);
+      border-radius: 26px;
+      border: none;
+    }
+    .card-asymmetric {
+      background: var(--m3-surface-container);
+      border: 1px solid rgba(227, 220, 240, 0.7);
+      border-radius: 32px 14px 32px 14px;
+      box-shadow: 0 2px 10px rgba(27, 27, 31, 0.03);
+      transition: border-radius 0.35s var(--spring), transform 0.3s var(--spring), box-shadow 0.3s var(--emphasized);
+    }
+    .card-asymmetric:hover {
+      border-radius: 28px;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(109, 40, 217, 0.08);
+    }
+
+    /* Expressive Shape-Morphing Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
+      min-height: 44px; border-radius: 999px; padding: 10px 20px; border: none;
+      transition: all 0.32s var(--spring); text-decoration: none;
+    }
+    .btn:hover { border-radius: 18px; }
+    .btn:active { transform: scale(0.95); border-radius: 14px; }
+    .btn:disabled { opacity: 0.45; pointer-events: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB, #4F46E5); color: #fff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 24px rgba(37, 99, 235, 0.36); }
+    .btn-tonal { background: var(--m3-primary-container); color: var(--m3-on-primary-container); }
+    .btn-tonal:hover { background: #C2D5FF; }
+    .btn-secondary { background: var(--m3-surface-low); color: var(--m3-on-surface); border: 1px solid rgba(199, 197, 208, 0.6); }
+    .btn-secondary:hover { background: var(--m3-surface-high); }
+    .btn-emerald { background: var(--m3-tertiary); color: #fff; box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25); }
+    .btn-sm { min-height: 38px; padding: 6px 14px; font-size: 12px; }
+
+    /* Material 3 Outlined / Filled Inputs */
+    .input {
+      width: 100%; min-height: 46px; border-radius: 18px;
+      border: 1.5px solid #D8D2E8; background: #fff;
+      padding: 10px 14px; font-size: 14px; color: var(--m3-on-surface);
+      font-family: inherit; outline: none; transition: all 0.2s var(--emphasized);
+    }
+    .input:focus { border-color: var(--m3-primary); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14); }
+    .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--m3-on-surface-variant); margin-bottom: 5px; }
+
+    /* Material 3 Expressive Connected Segmented Tabs */
+    .pill-group {
+      display: inline-flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%;
+      gap: 3px; padding: 4px; background: var(--m3-surface-high);
+      border-radius: 999px; scrollbar-width: none;
+    }
+    .pill-group::-webkit-scrollbar { display: none; }
+    .pill-tab {
+      border: none; background: transparent; color: var(--m3-on-surface-variant);
+      font-weight: 700; font-size: 12.5px; padding: 9px 16px; border-radius: 8px;
+      cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.32s var(--spring);
+    }
+    .pill-tab:first-child { border-top-left-radius: 999px; border-bottom-left-radius: 999px; }
+    .pill-tab:last-child { border-top-right-radius: 999px; border-bottom-right-radius: 999px; }
+    .pill-tab.active {
+      background: #fff; color: var(--m3-primary); border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(27, 27, 31, 0.08);
+    }
+    .pill-tab.active-blue {
+      background: var(--m3-primary-container); color: var(--m3-on-primary-container);
+      border-radius: 999px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Status Badges (M3 Tonal Colors) */
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; border-radius: 999px;
+      padding: 4px 11px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; position: relative; }
+    .badge-live .badge-dot::after {
+      content: ''; position: absolute; inset: 0; border-radius: 50%; background: currentColor;
+      animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .b-booked { background: var(--m3-surface-high); color: #334155; }
+    .b-picked { background: var(--m3-primary-container); color: var(--m3-on-primary-container); }
+    .b-hub { background: var(--m3-tertiary-container); color: var(--m3-on-tertiary-container); }
+    .b-ofd { background: var(--m3-coral-container); color: var(--m3-on-coral-container); }
+    .b-delivered, .b-paid, .b-settled { background: #C8F7DC; color: #003822; }
+    .b-pending { background: var(--m3-coral-container); color: var(--m3-on-coral-container); }
+    .b-upi { background: var(--m3-secondary-container); color: var(--m3-on-secondary-container); }
+    .b-cash { background: var(--m3-primary-container); color: var(--m3-on-primary-container); }
+    .b-failed { background: var(--m3-error-container); color: var(--m3-on-error-container); }
+
+    /* Grids & Tables */
+    .grid { display: grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .grid-kpis-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-kpis-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-corridor { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .span-2 { grid-column: span 2 / span 2; }
+    .span-3 { grid-column: span 3 / span 3; }
+    .col-7 { grid-column: span 7 / span 7; }
+    .col-5 { grid-column: span 5 / span 5; }
+    .col-8 { grid-column: span 8 / span 8; }
+    .col-4 { grid-column: span 4 / span 4; }
+
+    @media (max-width: 960px) {
+      .m3-rail { display: none !important; }
+      .grid-5, .grid-4, .grid-12 { grid-template-columns: 1fr; }
+      .grid-kpis-5, .grid-kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-7, .col-5, .col-8, .col-4 { grid-column: span 1 / span 1; }
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      background: var(--m3-surface-low); font-size: 11px; font-weight: 700; text-transform: uppercase;
+      color: var(--m3-on-surface-variant); padding: 13px 16px;
+    }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--m3-surface-low); font-size: 13px; vertical-align: middle; }
+    tr:hover td { background: var(--m3-surface); }
+
+    .mobile-only { display: none; }
+    .desktop-only { display: block; }
+    @media (max-width: 768px) {
+      .mobile-only { display: block; }
+      .desktop-only { display: none !important; }
+      .input { font-size: 16px; }
+      .hero { padding: 22px; border-radius: 28px; }
+      .container { padding: 0 14px; }
+      .modal-box { border-radius: 26px; }
+      .toast { left: 14px; right: 14px; bottom: 88px; justify-content: center; }
+    }
+    @media (max-width: 680px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .grid-corridor { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .span-2, .span-3 { grid-column: span 1 / span 1 !important; }
+      .hide-sm { display: none !important; }
+    }
+    @media (max-width: 480px) {
+      .hide-xs { display: none !important; }
+    }
+    @media (min-width: 961px) {
+      .hide-md-up { display: none !important; }
+    }
+
+    /* M3 Expressive Hero Container */
+    .hero {
+      position: relative; overflow: hidden; border-radius: 36px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #EEF3FF 52%, #F3E9FF 100%);
+      border: 1px solid rgba(216, 226, 255, 0.9);
+      padding: 36px; box-shadow: 0 8px 32px rgba(37, 99, 235, 0.06);
+    }
+
+    /* Modals & Toasts */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(27, 27, 31, 0.48);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
+      padding: 16px; overflow-y: auto;
+    }
+    .modal-box {
+      background: var(--m3-surface-container); border-radius: 32px;
+      width: 100%; max-width: 820px; max-height: 92vh; overflow-y: auto;
+      box-shadow: 0 28px 70px rgba(27, 27, 31, 0.24); animation: m3Pop 0.34s var(--spring) both;
+    }
+    .toast {
+      position: fixed; right: 24px; bottom: 28px; z-index: 80;
+      background: #1B1B1F; color: #FAF8FF; padding: 12px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(27, 27, 31, 0.28);
+      display: flex; align-items: center; gap: 10px; animation: m3Pop 0.3s var(--spring) both;
+    }
+    .toast.err { background: #BA1A1A; }
+
+    /* Mobile Bottom M3 Expressive Navigation Bar + Floating FAB */
+    .mobile-nav {
+      display: none; position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 45;
+      background: rgba(243, 239, 250, 0.94); backdrop-filter: blur(22px);
+      border: 1px solid rgba(227, 220, 240, 0.9); border-radius: 999px;
+      padding: 6px 6px max(6px, env(safe-area-inset-bottom));
+      box-shadow: 0 10px 36px rgba(37, 99, 235, 0.14);
+    }
+    .mobile-fab {
+      display: none; position: fixed; right: 16px; bottom: 84px; z-index: 46;
+      height: 54px; padding: 0 18px; border-radius: 18px; border: none; cursor: pointer;
+      background: var(--m3-primary-container); color: var(--m3-on-primary-container);
+      font-family: inherit; font-weight: 800; font-size: 13px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+      align-items: center; gap: 8px; transition: all 0.3s var(--spring);
+    }
+    .mobile-fab:active { transform: scale(0.94); border-radius: 14px; }
+    @media (max-width: 960px) {
+      .mobile-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+      .mobile-fab { display: inline-flex; }
+      body { padding-bottom: 92px; }
+    }
+
+    /* Wavy Progress */
+    .wavy-track {
+      position: relative; height: 15px; width: 100%; border-radius: 999px;
+      background: var(--m3-surface-highest); overflow: hidden;
+    }
+    .wavy-fill {
+      position: relative; height: 100%; border-radius: 999px; overflow: hidden;
+      background: linear-gradient(90deg, #2563EB, #7C3AED, #0F766E);
+      transition: width 0.65s var(--emphasized);
+    }
+
+    /* Print Rules for A4 / Thermal Labels & Receipts */
+    @media print {
+      .no-print, .topbar, .m3-rail, .mobile-nav, .mobile-fab { display: none !important; }
+      body { background: #fff !important; padding: 0 !important; }
+      .modal-backdrop { position: static; background: none; padding: 0; }
+      .modal-box { box-shadow: none; border: none; max-height: none; max-width: none; }
+      .label-grid-a4 { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+      .label-grid-thermal .label-card { width: 100mm !important; margin: 0 auto 16px !important; page-break-after: always !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="m3-shell">
+    <!-- Material 3 Expressive Navigation Rail (Desktop & Tablet) -->
+    <aside class="m3-rail no-print">
+      <div style="position:relative;width:44px;height:44px;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(37,99,235,0.2);cursor:pointer;" onclick="switchRole('TRACK')" title="Vetri Vinayaga Express">
+        <img src="/vetrivinayaga.jpeg" alt="Vetri Vinayaga" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#2563EB,#6D28D9);color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:16px;">VV</div>
+      </div>
+
+      <button class="m3-rail-fab" onclick="switchRole('CUSTOMER');state.customerTab='BOOK';render()" title="Book New Parcel">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+
+      <nav class="m3-rail-items" id="desktopRail"></nav>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="m3-main-col">
+      <!-- Material 3 Light Tonal Top App Bar -->
+      <header class="topbar no-print">
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px;">
+          <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+            <div class="hide-md-up" style="position:relative;width:38px;height:38px;border-radius:13px;overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(37,99,235,0.18);">
+              <img src="/vetrivinayaga.jpeg" alt="Logo" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#2563EB,#6D28D9);color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:13px;">VV</div>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:17px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;display:flex;align-items:center;gap:6px;">
+                <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Vetri Vinayaga</span>
+                <span class="hide-xs" style="font-size:10px;background:var(--m3-secondary-container);color:var(--m3-on-secondary-container);padding:3px 9px;border-radius:999px;font-weight:800;">EXPRESS</span>
+              </div>
+              <div class="hide-xs" style="font-size:11px;color:var(--m3-on-surface-variant);">Material 3 Expressive · Courier &amp; COD Platform</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+            <button id="offlineToggleBtn" class="btn btn-secondary btn-sm" onclick="toggleGlobalOffline()">
+              <span id="netDot" style="width:8px;height:8px;border-radius:50%;background:#10B981;"></span>
+              <span id="netLabel" class="hide-xs">Online</span>
+            </button>
+            <button class="btn btn-tonal btn-sm" onclick="openAuthModal()" id="authBtn">Sign In</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main App Stage -->
+      <main class="container" style="padding-top:22px;padding-bottom:44px;flex:1;" id="appRoot"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Floating Action Button (FAB) -->
+  <button class="mobile-fab no-print" onclick="switchRole('CUSTOMER');state.customerTab='BOOK';render()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    Book
+  </button>
+
+  <!-- Mobile Bottom M3 Expressive Navigation Bar -->
+  <nav class="mobile-nav no-print" id="mobileNav"></nav>
+
+  <!-- Modal Portal -->
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+
+  <script>
+    // =========================================================================
+    // 1. LIVE INTERACTIVE SHOWCASE STATE (Connected Across All 5 Views)
+    // =========================================================================
+    const state = {
+      activeRole: 'TRACK', // TRACK | CUSTOMER | RIDER | HUB | ADMIN
+      adminTab: 'SHIPMENTS', // SHIPMENTS | COD | RATES | HUBS | STAFF | WHATSAPP | AUDIT
+      customerTab: 'BOOK',   // BOOK | ORDERS
+      currentUser: { name: 'Priya Menon', role: 'CUSTOMER', phone: '9845098765', email: 'priya@vetrivinayaga.in' },
+      cameraActive: false,
+      editingRuleId: null,
+      bookingSpeed: 'EXPRESS',
+      bookingPayMode: 'PREPAID_UPI',
+      hubFilter: 'ALL',
+      offlineMode: false,
+      gpsSharing: false,
+      riderLocation: { lat: 12.9352, lng: 77.6245, updatedAt: new Date().toISOString() },
+      offlineQueue: [],
+      selectedLabelIds: [],
+      selectedCodIds: [],
+      trackedId: 'TRK-8F4K9P2M7X',
+      quoteResult: null,
+      lastCooldownMap: {}, // parcelId:status -> timestamp for 60s cooldown demo
+
+      hubs: [
+        { id: 'h1', code: 'HUB-BLR-01', name: 'Bengaluru Koramangala Sort Center', city: 'Bengaluru', state: 'Karnataka', prefix: '560', zone: 'SOUTH', lat: 12.9352, lng: 77.6245 },
+        { id: 'h2', code: 'HUB-MUM-01', name: 'Mumbai Andheri Logistics Hub', city: 'Mumbai', state: 'Maharashtra', prefix: '400', zone: 'WEST', lat: 19.1136, lng: 72.8697 },
+        { id: 'h3', code: 'HUB-DEL-01', name: 'Delhi Okhla Fulfilment Hub', city: 'New Delhi', state: 'Delhi', prefix: '110', zone: 'NORTH', lat: 28.5494, lng: 77.2732 },
+        { id: 'h4', code: 'HUB-HYD-01', name: 'Hyderabad Madhapur Hub', city: 'Hyderabad', state: 'Telangana', prefix: '500', zone: 'SOUTH', lat: 17.4486, lng: 78.3908 },
+      ],
+
+      riders: [
+        { id: 'r1', name: 'Rohan Sharma', phone: '9800000003', vehicle: 'KA-01-MJ-4821', hubCode: 'HUB-BLR-01' },
+        { id: 'r2', name: 'Vikram Deshmukh', phone: '9800000005', vehicle: 'MH-02-EQ-9012', hubCode: 'HUB-MUM-01' },
+      ],
+
+      staffUsers: [
+        { id: 'u1', name: 'Ananya Verma', email: 'admin@Vetri Vinayaga.in', phone: '9800000001', role: 'ADMIN', hubCode: '—', vehicle: '', active: true },
+        { id: 'u2', name: 'Karthik Nair', email: 'hub@Vetri Vinayaga.in', phone: '9800000002', role: 'HUB_STAFF', hubCode: 'HUB-BLR-01', vehicle: '', active: true },
+        { id: 'u3', name: 'Rohan Sharma', email: 'rider@Vetri Vinayaga.in', phone: '9800000003', role: 'RIDER', hubCode: 'HUB-BLR-01', vehicle: 'KA-01-MJ-4821', active: true },
+        { id: 'u4', name: 'Vikram Deshmukh', email: 'rider.mum@Vetri Vinayaga.in', phone: '9800000005', role: 'RIDER', hubCode: 'HUB-MUM-01', vehicle: 'MH-02-EQ-9012', active: true },
+      ],
+
+      rateRules: [
+        { id: 'rr1', name: 'Local Standard (0-5 kg)', zoneTier: 'LOCAL', speed: 'STANDARD', minKg: 0, maxKg: 5, base: 60, perKg: 20, codFlat: 30, codPct: 1.2, gst: 18, hrs: 18 },
+        { id: 'rr2', name: 'Local Express Same-Day (0-50 kg)', zoneTier: 'LOCAL', speed: 'EXPRESS', minKg: 0, maxKg: 50, base: 110, perKg: 30, codFlat: 35, codPct: 1.5, gst: 18, hrs: 6 },
+        { id: 'rr3', name: 'Regional Standard (0-50 kg)', zoneTier: 'REGIONAL', speed: 'STANDARD', minKg: 0, maxKg: 50, base: 95, perKg: 35, codFlat: 40, codPct: 1.5, gst: 18, hrs: 48 },
+        { id: 'rr4', name: 'Regional Express (0-50 kg)', zoneTier: 'REGIONAL', speed: 'EXPRESS', minKg: 0, maxKg: 50, base: 165, perKg: 50, codFlat: 45, codPct: 1.5, gst: 18, hrs: 24 },
+        { id: 'rr5', name: 'National Standard (0-50 kg)', zoneTier: 'NATIONAL', speed: 'STANDARD', minKg: 0, maxKg: 50, base: 130, perKg: 55, codFlat: 50, codPct: 1.8, gst: 18, hrs: 72 },
+        { id: 'rr6', name: 'National Express Air (0-50 kg)', zoneTier: 'NATIONAL', speed: 'EXPRESS', minKg: 0, maxKg: 50, base: 240, perKg: 85, codFlat: 55, codPct: 1.8, gst: 18, hrs: 36 },
+      ],
+
+      parcels: [
+        {
+          id: 'p1',
+          trackingId: 'TRK-8F4K9P2M7X',
+          qrToken: 'PF1|TRK-8F4K9P2M7X|1765940000|a9d81c72f40b8e11a2c3d4e5f6071829',
+          senderName: 'Priya Menon', senderPhone: '9845098765', senderCity: 'Bengaluru', senderPincode: '560038', senderAddress: '42 Indiranagar 100 Feet Rd',
+          receiverName: 'Aarav Kulkarni', receiverPhone: '9845012345', receiverCity: 'Bengaluru', receiverPincode: '560102', receiverAddress: '18 HSR Layout Sector 2',
+          weightKg: 1.5, description: 'Mechanical Keyboard & Mouse', declaredValue: 4500,
+          serviceSpeed: 'EXPRESS', zoneTier: 'LOCAL', originHubCode: 'HUB-BLR-01', destHubCode: 'HUB-BLR-01', currentHubCode: 'HUB-BLR-01',
+          riderId: 'r1', status: 'OUT_FOR_DELIVERY', paymentMode: 'COD', paymentStatus: 'PENDING_COD',
+          baseFare: 110, weightCharge: 30, codFee: 102.5, gstAmount: 43.65, totalAmount: 286.15, codAmountDue: 286.15, codCollectedAmount: 0,
+          podOtp: '4829', podMethod: null, podRecipient: null,
+          etaHours: 1.5, createdAt: Date.now() - 6 * 3600000,
+          events: [
+            { status: 'BOOKED', at: Date.now() - 6 * 3600000, actor: 'Priya Menon (CUSTOMER)', hub: 'HUB-BLR-01', notes: 'Booked Local Express (COD)' },
+            { status: 'PICKED_UP', at: Date.now() - 4 * 3600000, actor: 'Rohan Sharma (RIDER)', hub: 'HUB-BLR-01', lat: 12.9781, lng: 77.6408, notes: 'Picked up via QR scan' },
+            { status: 'HUB_IN', at: Date.now() - 3 * 3600000, actor: 'Karthik Nair (HUB_STAFF)', hub: 'HUB-BLR-01', notes: 'Checked in at Koramangala Sort Center' },
+            { status: 'HUB_OUT', at: Date.now() - 2 * 3600000, actor: 'Karthik Nair (HUB_STAFF)', hub: 'HUB-BLR-01', notes: 'Dispatched for final mile' },
+            { status: 'OUT_FOR_DELIVERY', at: Date.now() - 1 * 3600000, actor: 'Rohan Sharma (RIDER)', hub: 'HUB-BLR-01', lat: 12.9352, lng: 77.6245, notes: 'Out for delivery · POD OTP sent to receiver' },
+          ]
+        },
+        {
+          id: 'p2',
+          trackingId: 'TRK-Q7M2V9L4KX',
+          qrToken: 'PF1|TRK-Q7M2V9L4KX|1765942000|b7e41a22c910f332e4a5b6c7d8e9f012',
+          senderName: 'Priya Menon', senderPhone: '9845098765', senderCity: 'Bengaluru', senderPincode: '560038', senderAddress: '42 Indiranagar 100 Feet Rd',
+          receiverName: 'Neha Kapoor', receiverPhone: '9811098765', receiverCity: 'New Delhi', receiverPincode: '110048', receiverAddress: 'C-19 Greater Kailash Part 1',
+          weightKg: 2.5, description: 'Artisanal Coffee Gift Hamper', declaredValue: 3000,
+          serviceSpeed: 'EXPRESS', zoneTier: 'NATIONAL', originHubCode: 'HUB-BLR-01', destHubCode: 'HUB-DEL-01', currentHubCode: 'HUB-BLR-01',
+          riderId: null, status: 'HUB_IN', paymentMode: 'PREPAID_UPI', paymentStatus: 'PAID',
+          baseFare: 240, weightCharge: 170, codFee: 0, gstAmount: 73.8, totalAmount: 483.8, codAmountDue: 0, codCollectedAmount: 0,
+          podOtp: '7193', podMethod: null, podRecipient: null,
+          etaHours: 22, createdAt: Date.now() - 8 * 3600000,
+          events: [
+            { status: 'BOOKED', at: Date.now() - 8 * 3600000, actor: 'Priya Menon (CUSTOMER)', hub: 'HUB-BLR-01', notes: 'Booked National Express (Prepaid UPI)' },
+            { status: 'PICKED_UP', at: Date.now() - 5 * 3600000, actor: 'Rohan Sharma (RIDER)', hub: 'HUB-BLR-01', notes: 'Picked up from sender' },
+            { status: 'HUB_IN', at: Date.now() - 2 * 3600000, actor: 'Karthik Nair (HUB_STAFF)', hub: 'HUB-BLR-01', notes: 'Sorted for Delhi Air Linehaul' },
+          ]
+        },
+        {
+          id: 'p3',
+          trackingId: 'TRK-N5W8R3C6YP',
+          qrToken: 'PF1|TRK-N5W8R3C6YP|1765945000|c1f92d44e821b901f2e3d4c5b6a79801',
+          senderName: 'Priya Menon', senderPhone: '9845098765', senderCity: 'Bengaluru', senderPincode: '560038', senderAddress: '42 Indiranagar 100 Feet Rd',
+          receiverName: 'Siddharth Rao', receiverPhone: '9880112233', receiverCity: 'Hyderabad', receiverPincode: '500033', receiverAddress: '104 Jubilee Hills Rd 36',
+          weightKg: 1.0, description: 'Signed Legal Agreements', declaredValue: 0,
+          serviceSpeed: 'STANDARD', zoneTier: 'REGIONAL', originHubCode: 'HUB-BLR-01', destHubCode: 'HUB-HYD-01', currentHubCode: 'HUB-BLR-01',
+          riderId: 'r1', status: 'BOOKED', paymentMode: 'PREPAID_UPI', paymentStatus: 'PAID',
+          baseFare: 95, weightCharge: 17.5, codFee: 0, gstAmount: 20.25, totalAmount: 132.75, codAmountDue: 0, codCollectedAmount: 0,
+          podOtp: '3902', podMethod: null, podRecipient: null,
+          etaHours: 44, createdAt: Date.now() - 1 * 3600000,
+          events: [
+            { status: 'BOOKED', at: Date.now() - 1 * 3600000, actor: 'Priya Menon (CUSTOMER)', hub: 'HUB-BLR-01', notes: 'Pickup scheduled for Rohan Sharma' },
+          ]
+        },
+        {
+          id: 'p4',
+          trackingId: 'TRK-Z2H6T4B9WJ',
+          qrToken: 'PF1|TRK-Z2H6T4B9WJ|1765840000|d4a18f99a312c771a8b9c0d1e2f34567',
+          senderName: 'Priya Menon', senderPhone: '9845098765', senderCity: 'Bengaluru', senderPincode: '560038', senderAddress: '42 Indiranagar 100 Feet Rd',
+          receiverName: 'Meera Joshi', receiverPhone: '9820445566', receiverCity: 'Mumbai', receiverPincode: '400050', receiverAddress: '702 Pali Hill, Bandra West',
+          weightKg: 3.0, description: 'Handcrafted Ceramic Dinnerware', declaredValue: 5000,
+          serviceSpeed: 'STANDARD', zoneTier: 'NATIONAL', originHubCode: 'HUB-BLR-01', destHubCode: 'HUB-MUM-01', currentHubCode: 'HUB-MUM-01',
+          riderId: 'r2', status: 'DELIVERED', paymentMode: 'COD', paymentStatus: 'COLLECTED_CASH',
+          baseFare: 130, weightCharge: 137.5, codFee: 140, gstAmount: 73.35, totalAmount: 480.85, codAmountDue: 480.85, codCollectedAmount: 480.85,
+          podOtp: '6610', podMethod: 'OTP', podRecipient: 'Meera Joshi',
+          etaHours: 0, createdAt: Date.now() - 52 * 3600000,
+          events: [
+            { status: 'BOOKED', at: Date.now() - 52 * 3600000, actor: 'Priya Menon (CUSTOMER)', hub: 'HUB-BLR-01', notes: 'Booked National Standard' },
+            { status: 'PICKED_UP', at: Date.now() - 48 * 3600000, actor: 'Rohan Sharma (RIDER)', hub: 'HUB-BLR-01' },
+            { status: 'HUB_IN', at: Date.now() - 40 * 3600000, actor: 'Karthik Nair (HUB_STAFF)', hub: 'HUB-BLR-01' },
+            { status: 'HUB_OUT', at: Date.now() - 12 * 3600000, actor: 'Mumbai Hub (HUB_STAFF)', hub: 'HUB-MUM-01' },
+            { status: 'OUT_FOR_DELIVERY', at: Date.now() - 5 * 3600000, actor: 'Vikram Deshmukh (RIDER)', hub: 'HUB-MUM-01' },
+            { status: 'DELIVERED', at: Date.now() - 2 * 3600000, actor: 'Vikram Deshmukh (RIDER)', hub: 'HUB-MUM-01', notes: 'Delivered to Meera Joshi (POD: OTP · Cash ₹480.85)' },
+          ]
+        }
+      ],
+
+      notifications: [
+        { id: 'n1', trackingId: 'TRK-8F4K9P2M7X', phone: '9845012345', event: 'OUT_FOR_DELIVERY', template: 'Vetri Vinayaga_out_for_delivery', status: 'SENT', retries: 0, msg: 'Parcel TRK-8F4K9P2M7X is Out for Delivery. COD Due: ₹286.15. POD OTP: 4829' },
+        { id: 'n2', trackingId: 'TRK-Q7M2V9L4KX', phone: '9845098765', event: 'BOOKED', template: 'Vetri Vinayaga_booking_confirmed', status: 'SENT', retries: 0, msg: 'Booking confirmed for TRK-Q7M2V9L4KX (National Express Prepaid ₹483.80).' },
+        { id: 'n3', trackingId: 'TRK-Z2H6T4B9WJ', phone: '9820445566', event: 'DELIVERED', template: 'Vetri Vinayaga_delivered_pod', status: 'FAILED', retries: 1, msg: 'Meta BSP timeout — click Retry to re-dispatch delivery receipt.' },
+      ],
+
+      auditLogs: [
+        { at: Date.now() - 3600000, actor: 'Rohan Sharma (RIDER)', action: 'SCAN_OUT_FOR_DELIVERY', details: 'TRK-8F4K9P2M7X scanned with signed QR token' },
+        { at: Date.now() - 7200000, actor: 'WEBHOOK_GATEWAY', action: 'PAYMENT_WEBHOOK_SUCCESS', details: 'Verified HMAC-SHA256 for TRK-Q7M2V9L4KX (₹483.80)' },
+        { at: Date.now() - 10800000, actor: 'Ananya Verma (ADMIN)', action: 'RATE_RULE_UPDATED', details: 'Updated National Express Air slab' },
+      ]
+    };
+
+    // =========================================================================
+    // 2. HELPERS: FORMATTING, CRYPTO-STYLE ID, QR MATRIX SVG, RATE ENGINE
+    // =========================================================================
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtInr = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtTime = (ms) => new Date(ms).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+    function genTrackingId() {
+      const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let out = 'TRK-';
+      for (let i = 0; i < 10; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function genQrToken(trk) {
+      let sig = '';
+      const hex = '0123456789abcdef';
+      for (let i = 0; i < 32; i++) sig += hex[Math.floor(Math.random() * 16)];
+      return `PF1|${trk}|${Math.floor(Date.now() / 1000)}|${sig}`;
+    }
+
+    // Deterministic crisp QR-like vector matrix SVG (zero external CDN dependency)
+    function renderQrSvg(text, size = 128) {
+      const n = 21;
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+      const finderCell = (r, c) => {
+        const lr = r < 7 ? r : r - (n - 7);
+        const lc = c < 7 ? c : c - (n - 7);
+        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+        if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+        return false;
+      };
+
+      let rects = '';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          let on = false;
+          if (isFinder(r, c)) {
+            on = finderCell(r, c);
+          } else if (r === 6 || c === 6) {
+            on = (r + c) % 2 === 0;
+          } else {
+            const seed = Math.imul(hash ^ (r * 31 + c * 17), 2654435761) >>> 0;
+            on = (seed & 3) !== 0 && ((seed >> 4) & 1) === 1;
+          }
+          if (on) rects += `<rect x="${c + 1}" y="${r + 1}" width="1" height="1" rx="0.18"/>`;
+        }
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${n + 2} ${n + 2}" style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;display:block;"><g fill="#0F172A">${rects}</g></svg>`;
+    }
+
+    function statusBadgeHtml(val) {
+      const k = String(val || '').toUpperCase();
+      const map = {
+        BOOKED: 'b-booked',
+        PICKED_UP: 'b-picked badge-live',
+        HUB_IN: 'b-hub badge-live',
+        HUB_OUT: 'b-hub',
+        OUT_FOR_DELIVERY: 'b-ofd badge-live',
+        DELIVERED: 'b-delivered',
+        PAID: 'b-paid',
+        SETTLED: 'b-paid',
+        SENT: 'b-paid',
+        PENDING: 'b-pending',
+        PENDING_COD: 'b-pending',
+        COLLECTED_CASH: 'b-cash',
+        COLLECTED_UPI: 'b-upi',
+        EXPRESS: 'b-upi',
+        STANDARD: 'b-booked',
+        FAILED: 'b-failed',
+      };
+      return `<span class="badge ${map[k] || 'b-booked'}"><span class="badge-dot"></span>${esc(k.replaceAll('_', ' '))}</span>`;
+    }
+
+    function inferZoneTier(pinA, pinB) {
+      if (String(pinA).slice(0, 3) === String(pinB).slice(0, 3)) return 'LOCAL';
+      const reg = { '1': 'N', '2': 'N', '3': 'W', '4': 'W', '5': 'S', '6': 'S', '7': 'E', '8': 'E', '9': 'C' };
+      return reg[String(pinA)[0]] === reg[String(pinB)[0]] ? 'REGIONAL' : 'NATIONAL';
+    }
+
+    function computeRate(sPin, rPin, weightKg, speed, payMode, declaredVal = 0) {
+      const zoneTier = inferZoneTier(sPin, rPin);
+      const rule = state.rateRules.find((r) => r.zoneTier === zoneTier && r.speed === speed && weightKg >= r.minKg && weightKg <= r.maxKg)
+        || state.rateRules.find((r) => r.zoneTier === zoneTier && r.speed === speed)
+        || state.rateRules[0];
+      const baseKg = rule.minKg === 0 ? 0.5 : rule.minKg;
+      const extraKg = Math.max(0, Math.ceil((weightKg - baseKg) * 2) / 2);
+      const baseFare = rule.base;
+      const weightCharge = Number((extraKg * rule.perKg).toFixed(2));
+      const codFee = payMode === 'COD' ? Number((rule.codFlat + ((Number(declaredVal) || 0) * rule.codPct) / 100).toFixed(2)) : 0;
+      const subtotal = baseFare + weightCharge + codFee;
+      const gstAmount = Number(((subtotal * rule.gst) / 100).toFixed(2));
+      const totalAmount = Number((subtotal + gstAmount).toFixed(2));
+      return { rule, zoneTier, extraKg, baseFare, weightCharge, codFee, gstAmount, totalAmount };
+    }
+
+    function showToast(msg, isErr = false) {
+      const root = document.getElementById('toastRoot');
+      root.innerHTML = `<div class="toast ${isErr ? 'err' : ''}">${esc(msg)}</div>`;
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => { root.innerHTML = ''; }, 4200);
+    }
+
+    function toggleGlobalOffline() {
+      state.offlineMode = !state.offlineMode;
+      const dot = document.getElementById('netDot');
+      const lbl = document.getElementById('netLabel');
+      dot.style.background = state.offlineMode ? '#F59E0B' : '#10B981';
+      lbl.textContent = state.offlineMode ? 'Offline (Queueing)' : 'Online';
+      if (!state.offlineMode && state.offlineQueue.length > 0) {
+        syncOfflineScans();
+      } else {
+        showToast(state.offlineMode ? 'Offline mode simulated — scans will queue locally' : 'Back online!');
+        render();
+      }
+    }
+
+    // =========================================================================
+    // 3. SHARED TRACKING MAP & TIMELINE RENDERERS (M3 Expressive)
+    // =========================================================================
+    function renderRouteMapHtml(p) {
+      const pctMap = { BOOKED: 12, PICKED_UP: 30, HUB_IN: 50, HUB_OUT: 68, OUT_FOR_DELIVERY: 86, DELIVERED: 100 };
+      const pct = pctMap[p.status] || 15;
+      const rider = state.riders.find((r) => r.id === p.riderId);
+
+      const scallopSvg = (fill) => `<svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;fill:${fill};"><path d="M50 4 C59 4 64 13 72 15 C80 17 87 12 91 20 C95 28 88 35 90 44 C92 53 99 58 95 66 C91 74 82 74 77 81 C72 88 73 96 64 97 C55 98 51 90 42 90 C33 90 29 98 20 96 C11 94 14 85 9 78 C4 71 -2 70 2 61 C6 52 12 49 12 40 C12 31 5 26 10 18 C15 10 23 15 31 13 C39 11 41 4 50 4 Z"/></svg>`;
+      const starSvg = (fill, spin) => `<svg viewBox="0 0 100 100" class="${spin ? 'anim-spin-slow' : ''}" style="position:absolute;inset:0;width:100%;height:100%;fill:${fill};"><path d="M50 2 L60 18 L78 10 L76 29 L95 33 L82 48 L96 63 L78 69 L81 88 L63 83 L52 98 L40 83 L22 89 L24 70 L6 64 L19 49 L5 34 L23 29 L21 10 L39 18 Z"/></svg>`;
+
+      return `
+        <div class="card anim-enter" style="padding:22px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;">
+                ${scallopSvg('#DBEAFE')}
+                <span style="position:relative;z-index:1;font-size:18px;color:#1D4ED8;">✦</span>
+              </div>
+              <div>
+                <div style="font-size:15px;font-weight:800;">Live Route &amp; Dynamic ETA</div>
+                <div style="font-size:12px;color:#64748B;">${esc(p.zoneTier)} Corridor · ${esc(p.serviceSpeed)} · ${esc(p.originHubCode)} → ${esc(p.destHubCode)}</div>
+              </div>
+            </div>
+            <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:20px;padding:9px 15px;">
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#1D4ED8;">Estimated Delivery</div>
+              <div style="font-size:12.5px;font-weight:700;">${p.status === 'DELIVERED' ? 'Delivered' : `~${p.etaHours} hrs remaining`}</div>
+            </div>
+          </div>
+
+          <div style="background:linear-gradient(135deg,#F1F4FD,#FFFFFF,#EEF2FF);border:1px solid #E2E8F0;border-radius:24px;padding:20px;">
+            <div class="wavy-track">
+              <div class="wavy-fill" style="width:${pct}%">
+                <svg viewBox="0 0 120 16" preserveAspectRatio="none" class="anim-wave" style="position:absolute;inset:0;height:100%;width:240px;opacity:0.4;">
+                  <path d="M0 8 Q 10 2, 20 8 T 40 8 T 60 8 T 80 8 T 100 8 T 120 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="grid grid-corridor" style="margin-top:18px;text-align:center;">
+              <div>
+                <div style="margin:0 auto;position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:#2563EB;color:#fff;border-radius:16px;font-weight:800;font-size:13px;">1</div>
+                <div style="margin-top:7px;font-size:12px;font-weight:700;">${esc(p.senderCity)}</div>
+                <div class="mono" style="font-size:11px;color:#64748B;">${esc(p.senderPincode)}</div>
+              </div>
+              <div>
+                <div style="margin:0 auto;position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:${pct >= 30 ? '#fff' : '#64748B'};font-weight:800;font-size:13px;">
+                  ${scallopSvg(pct >= 30 ? '#4F46E5' : '#E2E8F0')}
+                  <span style="position:relative;z-index:1;">2</span>
+                </div>
+                <div style="margin-top:7px;font-size:12px;font-weight:700;">${esc(p.originHubCode)}</div>
+                <div style="font-size:11px;color:#64748B;">Origin Sort</div>
+              </div>
+              <div>
+                <div style="margin:0 auto;position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:${pct >= 65 ? '#fff' : '#64748B'};font-weight:800;font-size:13px;">
+                  ${starSvg(pct >= 65 ? '#2563EB' : '#E2E8F0', p.status === 'OUT_FOR_DELIVERY')}
+                  <span style="position:relative;z-index:1;">3</span>
+                </div>
+                <div style="margin-top:7px;font-size:12px;font-weight:700;">${esc(p.destHubCode)}</div>
+                <div style="font-size:11px;color:#64748B;">Dest Dispatch</div>
+              </div>
+              <div>
+                <div style="margin:0 auto;position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:${p.status === 'DELIVERED' ? '#059669' : '#E2E8F0'};color:${p.status === 'DELIVERED' ? '#fff' : '#64748B'};border-radius:16px;font-weight:800;font-size:13px;">✓</div>
+                <div style="margin-top:7px;font-size:12px;font-weight:700;">${esc(p.receiverCity)}</div>
+                <div class="mono" style="font-size:11px;color:#64748B;">${esc(p.receiverPincode)}</div>
+              </div>
+            </div>
+
+            ${rider ? `
+              <div style="margin-top:16px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:18px;padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">
+                <div style="display:flex;align-items:center;gap:8px;font-weight:700;color:#064E3B;">
+                  <span class="badge-live"><span class="badge-dot" style="display:inline-block;color:#059669;"></span></span>
+                  Active Rider: ${esc(rider.name)} (${esc(rider.vehicle)})
+                </div>
+                <div class="mono" style="color:#065F46;">
+                  GPS: ${state.riderLocation.lat.toFixed(4)}, ${state.riderLocation.lng.toFixed(4)}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTimelineHtml(p) {
+      const steps = ['BOOKED', 'PICKED_UP', 'HUB_IN', 'HUB_OUT', 'OUT_FOR_DELIVERY', 'DELIVERED'];
+      const curIdx = steps.indexOf(p.status);
+      return `
+        <div class="card" style="padding:22px;">
+          <div style="font-size:15px;font-weight:800;margin-bottom:14px;">Chronological Shipment Timeline</div>
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:18px;">
+            ${steps.map((s, idx) => {
+              const done = idx <= curIdx;
+              const cur = p.status === s;
+              return `<div style="border-radius:18px;padding:10px;text-align:center;border:1px solid ${cur ? '#60A5FA' : done ? '#A7F3D0' : '#E2E8F0'};background:${cur ? '#EFF6FF' : done ? '#ECFDF5' : '#F8FAFC'};opacity:${done ? 1 : 0.55};">
+                <div style="font-size:12px;font-weight:800;color:${cur ? '#1D4ED8' : done ? '#047857' : '#64748B'};">${done ? '✓' : '○'}</div>
+                <div style="font-size:11px;font-weight:700;margin-top:3px;">${s.replaceAll('_', ' ')}</div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div style="border-left:2px solid #BFDBFE;padding-left:18px;display:flex;flex-direction:column;gap:12px;">
+            ${[...p.events].reverse().map((ev, i) => `
+              <div style="position:relative;background:#F8FAFF;border:1px solid #E2E8F0;border-radius:18px;padding:12px 14px;">
+                <span style="position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:${i === 0 ? '#2563EB' : '#10B981'};"></span>
+                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:12px;">${esc(ev.status.replaceAll('_', ' '))}</strong>
+                  <span class="mono" style="font-size:11px;color:#64748B;">${fmtTime(ev.at)}</span>
+                </div>
+                ${ev.notes ? `<div style="font-size:13px;color:#334155;margin-top:4px;">${esc(ev.notes)}</div>` : ''}
+                <div style="font-size:11px;color:#64748B;margin-top:5px;">
+                  ${esc(ev.actor || '')} ${ev.hub ? `· ${esc(ev.hub)}` : ''} ${ev.lat ? `· GPS ${ev.lat.toFixed(4)}, ${ev.lng.toFixed(4)}` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. VIEW RENDERERS (5 ROLES / SECTIONS)
+    // =========================================================================
+    function renderTrackView() {
+      const p = state.parcels.find((x) => x.trackingId === state.trackedId) || state.parcels[0];
+      const q = state.quoteResult;
+      return `
+        <div class="anim-enter" style="display:flex;flex-direction:column;gap:22px;">
+          <section class="hero">
+            <div class="anim-float hide-sm" style="position:absolute;right:-30px;top:-30px;width:170px;height:170px;opacity:0.75;">
+              <svg viewBox="0 0 100 100" class="anim-spin-slow" style="width:100%;height:100%;fill:#BFDBFE;"><path d="M50 2 L60 18 L78 10 L76 29 L95 33 L82 48 L96 63 L78 69 L81 88 L63 83 L52 98 L40 83 L22 89 L24 70 L6 64 L19 49 L5 34 L23 29 L21 10 L39 18 Z"/></svg>
+            </div>
+            <div style="position:relative;z-index:2;max-width:740px;">
+              <div style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #BFDBFE;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;color:#1D4ED8;">
+                ✦ Cryptographic QR Checkpoints · Live GPS · Dynamic ETA
+              </div>
+              <h1 style="font-size:clamp(26px,4vw,42px);font-weight:800;letter-spacing:-0.03em;line-height:1.12;margin:14px 0 10px;">
+                Track every parcel across India with verifiable checkpoints.
+              </h1>
+              <p style="font-size:14.5px;color:#475569;margin:0 0 20px;">
+                Try searching any live shipment below, or switch roles in the top bar to demonstrate Customer booking, Rider QR/POD, Hub sorting, and Admin COD settlement.
+              </p>
+              <form onsubmit="handleTrackSearch(event)" style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input id="trackSearchInput" class="input mono" style="flex:1;min-width:220px;border-radius:999px;padding:13px 18px;" value="${esc(state.trackedId)}" placeholder="Enter Tracking ID (e.g. TRK-...)" />
+                <button type="submit" class="btn btn-primary" style="padding:13px 26px;">Track Shipment →</button>
+              </form>
+              <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <span style="font-size:11.5px;font-weight:700;color:#64748B;">Live Showcase IDs:</span>
+                ${state.parcels.map((x) => `<button type="button" class="btn btn-secondary btn-sm mono" onclick="selectTracked('${x.trackingId}')">${x.trackingId} (${x.status.replaceAll('_',' ')})</button>`).join('')}
+              </div>
+            </div>
+          </section>
+
+          ${p ? `
+            <div class="card" style="padding:18px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                  <span class="mono" style="font-size:17px;font-weight:800;">${esc(p.trackingId)}</span>
+                  ${statusBadgeHtml(p.status)}
+                  ${statusBadgeHtml(p.serviceSpeed)}
+                  ${statusBadgeHtml(p.paymentStatus)}
+                </div>
+                <div style="font-size:12.5px;color:#64748B;margin-top:4px;">${esc(p.description)} · ${p.weightKg} kg · ${esc(p.senderCity)} → ${esc(p.receiverCity)}</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                ${p.paymentMode === 'COD' ? `<div style="background:#FEF3C7;border:1px solid #FDE68A;border-radius:16px;padding:6px 14px;text-align:right;"><div style="font-size:10px;font-weight:800;color:#92400E;">COD DUE</div><div class="mono" style="font-weight:800;">${fmtInr(p.codAmountDue)}</div></div>` : ''}
+                <button class="btn btn-tonal btn-sm" onclick="openReceiptModal('${p.id}')">Digital Receipt</button>
+              </div>
+            </div>
+            ${renderRouteMapHtml(p)}
+            ${renderTimelineHtml(p)}
+          ` : ''}
+
+          <section class="grid grid-12">
+            <div class="card card-hover col-7" style="padding:24px;">
+              <h2 style="margin:0 0 4px;font-size:17px;font-weight:800;">Instant Shipping Rate Calculator</h2>
+              <p style="margin:0 0 16px;font-size:12px;color:#64748B;">Calculated live from Admin-managed zone &amp; weight slabs</p>
+              <form onsubmit="handleQuoteCalc(event)" class="grid grid-3" style="gap:12px;">
+                <div><label class="label">Pickup Pincode</label><input id="qSenderPin" class="input mono" maxlength="6" value="560038" required /></div>
+                <div><label class="label">Delivery Pincode</label><input id="qRecvPin" class="input mono" maxlength="6" value="110048" required /></div>
+                <div><label class="label">Weight (kg)</label><input id="qWeight" type="number" step="0.5" min="0.1" max="100" class="input mono" value="2" required /></div>
+                <div><label class="label">Speed</label><select id="qSpeed" class="input"><option value="STANDARD">Standard</option><option value="EXPRESS" selected>Express</option></select></div>
+                <div><label class="label">Payment</label><select id="qPay" class="input"><option value="PREPAID_UPI">Prepaid UPI</option><option value="COD">COD</option></select></div>
+                <div><label class="label">Declared Value (₹)</label><input id="qVal" type="number" class="input mono" value="2000" /></div>
+                <div class="span-3"><button type="submit" class="btn btn-primary" style="width:100%;">Calculate Fare Breakdown</button></div>
+              </form>
+              ${q ? `
+                <div style="margin-top:16px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:20px;padding:16px;font-size:13px;">
+                  <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px;">
+                    <span>${esc(q.rule.name)} (${q.zoneTier})</span>
+                    <span style="color:#1D4ED8;">ETA ~${q.rule.hrs} hrs</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr auto;gap:4px;font-size:12px;color:#334155;">
+                    <span>Base Fare</span><span class="mono">${fmtInr(q.baseFare)}</span>
+                    <span>Extra Weight (${q.extraKg} kg)</span><span class="mono">${fmtInr(q.weightCharge)}</span>
+                    ${q.codFee > 0 ? `<span>COD Handling Fee</span><span class="mono">${fmtInr(q.codFee)}</span>` : ''}
+                    <span>GST (${q.rule.gst}%)</span><span class="mono">${fmtInr(q.gstAmount)}</span>
+                    <strong style="padding-top:6px;border-top:1px solid #BFDBFE;">Total Payable</strong>
+                    <strong class="mono" style="padding-top:6px;border-top:1px solid #BFDBFE;font-size:15px;color:#1D4ED8;">${fmtInr(q.totalAmount)}</strong>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="card-asymmetric col-5" style="padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <h2 style="margin:0 0 12px;font-size:17px;font-weight:800;">Interactive Role Portals</h2>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+                  <div style="background:#F4F7FF;padding:12px;border-radius:18px;"><strong>Customer Portal:</strong> Book parcels, generate QR + UPI checkout, view live ETA &amp; tax receipts.</div>
+                  <div style="background:#F5F3FF;padding:12px;border-radius:18px;"><strong>Rider App:</strong> Scan pickups/OFD, offline sync queue, live GPS, POD (OTP/Photo/Signature) &amp; COD UPI QR.</div>
+                  <div style="background:#ECFEFF;padding:12px;border-radius:18px;"><strong>Hub Staff:</strong> Sort center HUB_IN / HUB_OUT scanning &amp; live inventory transfer list.</div>
+                  <div style="background:#ECFDF5;padding:12px;border-radius:18px;"><strong>Admin Center:</strong> Bulk A4/Thermal QR labels, COD settlement ledger, rate slabs &amp; WhatsApp logs.</div>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="switchRole('CUSTOMER')">Try Booking a Parcel →</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderCustomerView() {
+      return `
+        <div class="anim-enter" style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <h1 style="margin:0;font-size:24px;font-weight:800;">Customer Portal</h1>
+              <p style="margin:2px 0 0;font-size:13px;color:#64748B;">Book shipments, verify UPI/COD payments, and download digital receipts</p>
+            </div>
+            <div class="pill-group">
+              <button class="pill-tab ${state.customerTab === 'BOOK' ? 'active-blue' : ''}" onclick="state.customerTab='BOOK';render()">Book Parcel</button>
+              <button class="pill-tab ${state.customerTab === 'ORDERS' ? 'active-blue' : ''}" onclick="state.customerTab='ORDERS';render()">My Shipments (${state.parcels.length})</button>
+            </div>
+          </div>
+
+          ${state.customerTab === 'BOOK' ? `
+            <div class="grid grid-12">
+              <form onsubmit="handleBookParcel(event)" class="card col-8" style="padding:24px;display:flex;flex-direction:column;gap:18px;">
+                <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#64748B;">1. Pickup (Sender) Details</div>
+                <div class="grid grid-2">
+                  <div><label class="label">Sender Name</label><input id="bSName" class="input" value="Priya Menon" required /></div>
+                  <div><label class="label">Sender Mobile (10-digit)</label><input id="bSPhone" class="input mono" maxlength="10" value="9845098765" required /></div>
+                  <div class="span-2"><label class="label">Pickup Street Address</label><input id="bSAddr" class="input" value="42 Indiranagar 100 Feet Rd" required /></div>
+                  <div><label class="label">Sender City</label><input id="bSCity" class="input" value="Bengaluru" required /></div>
+                  <div><label class="label">Pickup Pincode</label><input id="bSPin" class="input mono" maxlength="6" value="560038" oninput="updateBookingPreview()" required /></div>
+                </div>
+
+                <div style="border-top:1px solid #E2E8F0;padding-top:16px;font-size:12px;font-weight:800;text-transform:uppercase;color:#64748B;">2. Delivery (Receiver) Details</div>
+                <div class="grid grid-2">
+                  <div><label class="label">Receiver Name</label><input id="bRName" class="input" placeholder="e.g. Kabir Sharma" required /></div>
+                  <div><label class="label">Receiver Mobile (10-digit)</label><input id="bRPhone" class="input mono" maxlength="10" placeholder="9876543210" required /></div>
+                  <div class="span-2"><label class="label">Delivery Street Address</label><input id="bRAddr" class="input" placeholder="Flat / Street / Landmark" required /></div>
+                  <div><label class="label">Delivery City</label><input id="bRCity" class="input" value="Mumbai" required /></div>
+                  <div><label class="label">Delivery Pincode</label><input id="bRPin" class="input mono" maxlength="6" value="400050" oninput="updateBookingPreview()" required /></div>
+                </div>
+
+                <div style="border-top:1px solid #E2E8F0;padding-top:16px;font-size:12px;font-weight:800;text-transform:uppercase;color:#64748B;">3. Package &amp; Service</div>
+                <div class="grid grid-3">
+                  <div>
+                    <label class="label">Weight (kg)</label>
+                    <input id="bWeight" type="number" step="0.5" min="0.1" max="100" class="input mono" value="2" oninput="updateBookingPreview()" required />
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
+                      ${['0.5','1','2','5'].map(w => `<button type="button" onclick="document.getElementById('bWeight').value='${w}';updateBookingPreview()" style="border:none;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;background:#F3F1FA;color:#334155;cursor:pointer;">${w} kg</button>`).join('')}
+                    </div>
+                  </div>
+                  <div><label class="label">Declared Value (₹)</label><input id="bVal" type="number" class="input mono" value="2500" oninput="updateBookingPreview()" /></div>
+                  <div><label class="label">Contents Description</label><input id="bDesc" class="input" placeholder="e.g. Smart Watch & Charger" required /></div>
+                </div>
+
+                <div>
+                  <label class="label">Delivery Speed</label>
+                  <div class="grid grid-2" style="gap:10px;">
+                    ${[
+                      ['STANDARD', 'Standard Surface', 'Economical door-to-door', 'Value'],
+                      ['EXPRESS', 'Express Priority', 'Fastest linehaul routing', 'Fastest']
+                    ].map(([id, t, d, b]) => `
+                      <button type="button" onclick="state.bookingSpeed='${id}';render()" style="text-align:left;padding:13px 15px;border-radius:20px;border:1.5px solid ${state.bookingSpeed===id?'#2563EB':'#E5E1F2'};background:${state.bookingSpeed===id?'#EEF2FF':'#fff'};cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:inherit;">
+                        <div><div style="font-size:13.5px;font-weight:800;color:#0F172A;">${t}</div><div style="font-size:11.5px;color:#64748B;">${d}</div></div>
+                        <span style="border-radius:999px;padding:3px 9px;font-size:10px;font-weight:800;background:${state.bookingSpeed===id?'#2563EB':'#F3F1FA'};color:${state.bookingSpeed===id?'#fff':'#475569'};">${b}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <label class="label">Payment Mode</label>
+                  <div class="grid grid-2" style="gap:10px;">
+                    ${[
+                      ['PREPAID_UPI', 'Prepaid UPI Checkout', 'Zero COD fee · Instant QR'],
+                      ['COD', 'Cash / UPI on Delivery', 'Pay rider at doorstep']
+                    ].map(([id, t, d]) => `
+                      <button type="button" onclick="state.bookingPayMode='${id}';render()" style="text-align:left;padding:13px 15px;border-radius:20px;border:1.5px solid ${state.bookingPayMode===id?'#7C3AED':'#E5E1F2'};background:${state.bookingPayMode===id?'#F3EEFF':'#fff'};cursor:pointer;font-family:inherit;">
+                        <div style="font-size:13.5px;font-weight:800;color:#0F172A;">${t}</div>
+                        <div style="font-size:11.5px;color:#64748B;">${d}</div>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="padding:13px;">Confirm Booking &amp; Generate Signed QR</button>
+              </form>
+
+              <div class="card-asymmetric col-4" style="padding:24px;height:fit-content;" id="bookingQuoteBox"></div>
+            </div>
+          ` : `
+            <div class="card" style="overflow:hidden;">
+              <div class="mobile-only">
+                ${state.parcels.map((p) => `
+                  <div style="padding:16px;border-bottom:1px solid #EDE9FE;display:flex;flex-direction:column;gap:10px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <div><div class="mono" style="font-weight:800;">${esc(p.trackingId)}</div><div style="font-size:11px;color:#64748B;">${fmtTime(p.createdAt)}</div></div>
+                      <strong class="mono" style="color:#1D4ED8;">${fmtInr(p.totalAmount)}</strong>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">${statusBadgeHtml(p.status)} ${statusBadgeHtml(p.paymentStatus)}</div>
+                    <div style="background:#FAF8FF;padding:10px;border-radius:14px;font-size:12px;">
+                      <strong>${esc(p.senderCity)} → ${esc(p.receiverCity)}</strong> · ${esc(p.receiverName)} (${p.weightKg} kg)
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                      <button class="btn btn-tonal btn-sm" onclick="selectTracked('${p.trackingId}');switchRole('TRACK')">Track</button>
+                      <button class="btn btn-secondary btn-sm" onclick="openReceiptModal('${p.id}')">Receipt</button>
+                      <button class="btn btn-secondary btn-sm" onclick="openLabelsModal(['${p.id}'])">Label</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="desktop-only" style="overflow-x:auto;">
+                <table>
+                  <thead><tr><th>Tracking ID</th><th>Route</th><th>Status</th><th>Payment</th><th>Total</th><th>Actions</th></tr></thead>
+                  <tbody>
+                    ${state.parcels.map((p) => `
+                      <tr>
+                        <td><div class="mono" style="font-weight:800;">${esc(p.trackingId)}</div><div style="font-size:11px;color:#64748B;">${fmtTime(p.createdAt)}</div></td>
+                        <td><div style="font-weight:700;">${esc(p.senderCity)} → ${esc(p.receiverCity)}</div><div style="font-size:11.5px;color:#64748B;">${esc(p.receiverName)} · ${p.weightKg} kg</div></td>
+                        <td>${statusBadgeHtml(p.status)}</td>
+                        <td>${statusBadgeHtml(p.paymentStatus)}<div style="font-size:11px;color:#64748B;margin-top:3px;">${esc(p.paymentMode)}</div></td>
+                        <td class="mono" style="font-weight:700;">${fmtInr(p.totalAmount)}</td>
+                        <td>
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button class="btn btn-secondary btn-sm" onclick="selectTracked('${p.trackingId}');switchRole('TRACK')">Track</button>
+                            <button class="btn btn-secondary btn-sm" onclick="openReceiptModal('${p.id}')">Receipt</button>
+                            <button class="btn btn-secondary btn-sm" onclick="openLabelsModal(['${p.id}'])">Label</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderScannerCardHtml(role, statuses, quickList) {
+      return `
+        <div class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div style="font-size:16px;font-weight:800;">In-App Camera QR Scanner (60s Cooldown + Offline Queue)</div>
+              <div style="font-size:12px;color:#64748B;">Verify signed QR token (PF1|...) · Queued offline: <strong>${state.offlineQueue.length}</strong></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-tonal btn-sm" onclick="toggleCameraScanner()">
+                ${state.cameraActive ? 'Stop Camera' : 'Open Camera Scanner'}
+              </button>
+              ${state.offlineQueue.length > 0 ? `<button type="button" class="btn btn-primary btn-sm" onclick="syncOfflineScans()">Sync Queued (${state.offlineQueue.length})</button>` : ''}
+            </div>
+          </div>
+
+          <div id="cameraViewportBox" style="display:${state.cameraActive ? 'flex' : 'none'};flex-direction:column;align-items:center;gap:10px;background:#0F172A;border-radius:22px;padding:14px;position:relative;">
+            <video id="cameraVideoEl" autoplay playsinline muted style="width:100%;max-width:340px;border-radius:16px;object-fit:cover;max-height:220px;background:#1E293B;"></video>
+            <div style="position:relative;font-size:11.5px;color:#CBD5E1;text-align:center;">
+              Align Vetri Vinayaga QR inside frame · Tap a quick-fill chip below to simulate camera decode
+            </div>
+          </div>
+
+          <form onsubmit="handleScanForm(event,'${role}')" class="grid grid-3" style="gap:10px;">
+            <select id="scanStatus" class="input">${statuses.map(s => `<option value="${s}">${s}</option>`).join('')}</select>
+            <input id="scanTokenInput" class="input mono span-2" placeholder="Scan or paste signed QR token (PF1|TRK-...) or Tracking ID" required />
+            <div class="span-3" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button type="submit" class="btn btn-primary btn-sm">Log QR Scan</button>
+              <span style="font-size:11.5px;color:#64748B;">Quick-fill QR:</span>
+              ${quickList.filter(p => p.status !== 'DELIVERED').map(p => `<button type="button" class="btn btn-secondary btn-sm mono" onclick="document.getElementById('scanTokenInput').value='${p.qrToken}'">${p.trackingId}</button>`).join('')}
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderRiderView() {
+      const assigned = state.parcels.filter((p) => p.riderId === 'r1' || p.status === 'BOOKED');
+      let cashSum = 0, upiSum = 0, settledSum = 0, unsettledSum = 0;
+      state.parcels.filter((p) => p.paymentMode === 'COD' && p.status === 'DELIVERED').forEach((p) => {
+        if (p.paymentStatus === 'COLLECTED_CASH') { cashSum += p.codCollectedAmount; unsettledSum += p.codCollectedAmount; }
+        if (p.paymentStatus === 'COLLECTED_UPI') { upiSum += p.codCollectedAmount; unsettledSum += p.codCollectedAmount; }
+        if (p.paymentStatus === 'SETTLED') { settledSum += p.codCollectedAmount; }
+      });
+
+      return `
+        <div class="anim-enter" style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <h1 style="margin:0;font-size:24px;font-weight:800;">Rider Operations (Rohan Sharma)</h1>
+              <p style="margin:2px 0 0;font-size:13px;color:#64748B;">QR checkpoint scanning, offline sync queue, live GPS &amp; POD collection</p>
+            </div>
+            <button class="btn ${state.gpsSharing ? 'btn-emerald' : 'btn-tonal'}" onclick="toggleRiderGps()">
+              ${state.gpsSharing ? '● Live GPS Sharing: ACTIVE' : 'Start Live GPS Sharing'}
+            </button>
+          </div>
+
+          <div class="grid grid-kpis-4">
+            <div class="card-asymmetric" style="padding:18px;background:var(--m3-primary-container);border:none;color:var(--m3-on-primary-container);">
+              <div style="font-size:11.5px;font-weight:800;opacity:0.85;">COD Cash Collected</div>
+              <div class="mono" style="font-size:21px;font-weight:800;margin-top:6px;">${fmtInr(cashSum)}</div>
+            </div>
+            <div class="card-asymmetric" style="padding:18px;background:var(--m3-secondary-container);border:none;color:var(--m3-on-secondary-container);">
+              <div style="font-size:11.5px;font-weight:800;opacity:0.85;">COD UPI Collected</div>
+              <div class="mono" style="font-size:21px;font-weight:800;margin-top:6px;">${fmtInr(upiSum)}</div>
+            </div>
+            <div class="card-asymmetric" style="padding:18px;background:var(--m3-coral-container);border:none;color:var(--m3-on-coral-container);">
+              <div style="font-size:11.5px;font-weight:800;opacity:0.85;">Pending Settlement</div>
+              <div class="mono" style="font-size:21px;font-weight:800;margin-top:6px;">${fmtInr(unsettledSum)}</div>
+            </div>
+            <div class="card-asymmetric" style="padding:18px;background:var(--m3-tertiary-container);border:none;color:var(--m3-on-tertiary-container);">
+              <div style="font-size:11.5px;font-weight:800;opacity:0.85;">Settled with Admin</div>
+              <div class="mono" style="font-size:21px;font-weight:800;margin-top:6px;">${fmtInr(settledSum)}</div>
+            </div>
+          </div>
+
+          ${renderScannerCardHtml('RIDER', ['PICKED_UP', 'OUT_FOR_DELIVERY'], assigned)}
+
+          <!-- Tasks -->
+          <div class="card" style="overflow:hidden;">
+            <div style="padding:16px 20px;border-bottom:1px solid #E5E1F2;font-weight:800;">Assigned Pickups &amp; Delivery Runs</div>
+            <div>
+              ${assigned.map((p) => `
+                <div style="padding:16px 20px;border-bottom:1px solid #F3F1FA;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+                  <div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                      <span class="mono" style="font-weight:800;">${esc(p.trackingId)}</span>
+                      ${statusBadgeHtml(p.status)}
+                      ${statusBadgeHtml(p.paymentStatus)}
+                    </div>
+                    <div style="font-size:12.5px;margin-top:4px;"><strong>${esc(p.receiverName)}</strong> (${esc(p.receiverPhone)}) · ${esc(p.receiverAddress)}, ${esc(p.receiverCity)}</div>
+                    <div style="font-size:11.5px;color:#64748B;margin-top:2px;">
+                      ${esc(p.description)} · ${p.weightKg} kg
+                      ${p.paymentMode === 'COD' ? ` · <strong style="color:#B45309;">COD Due: ${fmtInr(p.codAmountDue)}</strong>` : ''}
+                      · <span class="mono" style="color:#1D4ED8;">Demo POD OTP: ${p.podOtp}</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    ${p.status === 'BOOKED' ? `<button class="btn btn-secondary btn-sm" onclick="performScan('${p.qrToken}','PICKED_UP','RIDER')">Mark Picked Up</button>` : ''}
+                    ${['PICKED_UP','HUB_IN','HUB_OUT'].includes(p.status) ? `<button class="btn btn-secondary btn-sm" onclick="performScan('${p.qrToken}','OUT_FOR_DELIVERY','RIDER')">Out for Delivery</button>` : ''}
+                    ${p.status !== 'DELIVERED' ? `<button class="btn btn-primary btn-sm" onclick="openPodModal('${p.id}')">Deliver + POD</button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHubView() {
+      const list = state.parcels.filter((p) => {
+        if (state.hubFilter === 'AT_HUB') return p.status === 'HUB_IN';
+        if (state.hubFilter === 'DISPATCHED') return p.status === 'HUB_OUT' || p.status === 'OUT_FOR_DELIVERY';
+        return true;
+      });
+      return `
+        <div class="anim-enter" style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card" style="padding:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <h1 style="margin:0;font-size:21px;font-weight:800;">Bengaluru Koramangala Sort Center (HUB-BLR-01)</h1>
+              <p style="margin:3px 0 0;font-size:12.5px;color:#64748B;">Zone SOUTH · Pincode Prefix 560xxx · Hub Check-In &amp; Dispatch</p>
+            </div>
+            <span class="badge b-hub">Active Hub Parcels: ${list.length}</span>
+          </div>
+
+          ${renderScannerCardHtml('HUB_STAFF', ['HUB_IN', 'HUB_OUT'], state.parcels)}
+
+          <div class="card" style="overflow:hidden;">
+            <div style="padding:14px 20px;border-bottom:1px solid #E2E8F0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <strong style="font-size:15px;">Hub Inventory &amp; Transfers</strong>
+              <div class="pill-group">
+                <button class="pill-tab ${state.hubFilter === 'ALL' ? 'active-blue' : ''}" onclick="state.hubFilter='ALL';render()">All</button>
+                <button class="pill-tab ${state.hubFilter === 'AT_HUB' ? 'active-blue' : ''}" onclick="state.hubFilter='AT_HUB';render()">Checked In</button>
+                <button class="pill-tab ${state.hubFilter === 'DISPATCHED' ? 'active-blue' : ''}" onclick="state.hubFilter='DISPATCHED';render()">Dispatched</button>
+              </div>
+            </div>
+            <div class="mobile-only">
+              ${list.map((p) => `
+                <div style="padding:16px;border-bottom:1px solid #EDE9FE;display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="mono" style="font-weight:800;">${esc(p.trackingId)}</span>
+                    ${statusBadgeHtml(p.status)}
+                  </div>
+                  <div style="font-size:12px;color:#475569;"><strong>${esc(p.originHubCode)} → ${esc(p.destHubCode)}</strong> · ${esc(p.receiverCity)}</div>
+                  ${p.status !== 'DELIVERED' ? `
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                      <button class="btn btn-tonal btn-sm" onclick="performScan('${p.qrToken}','HUB_IN','HUB_STAFF')">HUB IN</button>
+                      <button class="btn btn-secondary btn-sm" onclick="performScan('${p.qrToken}','HUB_OUT','HUB_STAFF')">HUB OUT</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+            <div class="desktop-only" style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Tracking ID</th><th>Corridor</th><th>Status</th><th>Speed</th><th>Quick Scan</th></tr></thead>
+                <tbody>
+                  ${list.map((p) => `
+                    <tr>
+                      <td class="mono" style="font-weight:800;">${esc(p.trackingId)}</td>
+                      <td><strong>${esc(p.originHubCode)} → ${esc(p.destHubCode)}</strong><div style="font-size:11.5px;color:#64748B;">${esc(p.receiverCity)}</div></td>
+                      <td>${statusBadgeHtml(p.status)}</td>
+                      <td>${statusBadgeHtml(p.serviceSpeed)}</td>
+                      <td>
+                        ${p.status !== 'DELIVERED' ? `
+                          <div style="display:flex;gap:6px;">
+                            <button class="btn btn-secondary btn-sm" onclick="performScan('${p.qrToken}','HUB_IN','HUB_STAFF')">HUB IN</button>
+                            <button class="btn btn-secondary btn-sm" onclick="performScan('${p.qrToken}','HUB_OUT','HUB_STAFF')">HUB OUT</button>
+                          </div>
+                        ` : '<span style="color:#64748B;font-size:12px;">Completed</span>'}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminView() {
+      const total = state.parcels.length;
+      const delivered = state.parcels.filter((p) => p.status === 'DELIVERED').length;
+      const inTransit = state.parcels.filter((p) => ['PICKED_UP','HUB_IN','HUB_OUT','OUT_FOR_DELIVERY'].includes(p.status)).length;
+      const unsettledCod = state.parcels.filter((p) => ['COLLECTED_CASH','COLLECTED_UPI'].includes(p.paymentStatus)).reduce((s, p) => s + p.codCollectedAmount, 0);
+      const settledCod = state.parcels.filter((p) => p.paymentStatus === 'SETTLED').reduce((s, p) => s + p.codCollectedAmount, 0);
+
+      let tabBody = '';
+      if (state.adminTab === 'SHIPMENTS') {
+        tabBody = `
+          <div class="card" style="overflow:hidden;">
+            <div style="padding:16px 20px;border-bottom:1px solid #E2E8F0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <strong>All Shipments (${total})</strong>
+              <button class="btn btn-primary btn-sm" onclick="openLabelsModal(state.selectedLabelIds.length ? state.selectedLabelIds : state.parcels.map(p=>p.id))">
+                Print ${state.selectedLabelIds.length ? `Selected (${state.selectedLabelIds.length})` : 'All'} QR Labels (A4 / Thermal)
+              </button>
+            </div>
+            <div class="mobile-only">
+              ${state.parcels.map((p) => `
+                <div style="padding:16px;border-bottom:1px solid #EDE9FE;display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <label style="display:flex;align-items:center;gap:8px;font-weight:800;" class="mono">
+                      <input type="checkbox" ${state.selectedLabelIds.includes(p.id) ? 'checked' : ''} onchange="toggleArr(state.selectedLabelIds,'${p.id}');render()" />
+                      ${esc(p.trackingId)}
+                    </label>
+                    <strong class="mono">${fmtInr(p.totalAmount)}</strong>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">${statusBadgeHtml(p.status)} ${statusBadgeHtml(p.paymentStatus)}</div>
+                  <div style="font-size:12px;color:#475569;"><strong>${esc(p.senderCity)} → ${esc(p.receiverCity)}</strong> · ${esc(p.receiverName)}</div>
+                  <select class="input" style="font-size:13px;" onchange="assignRider('${p.id}',this.value)">
+                    <option value="">Assign Rider...</option>
+                    ${state.riders.map(r => `<option value="${r.id}" ${p.riderId === r.id ? 'selected' : ''}>${esc(r.name)} (${esc(r.vehicle)})</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+            <div class="desktop-only" style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Sel</th><th>Tracking ID</th><th>Route</th><th>Status</th><th>Payment</th><th>Assigned Rider</th></tr></thead>
+                <tbody>
+                  ${state.parcels.map((p) => `
+                    <tr>
+                      <td><input type="checkbox" ${state.selectedLabelIds.includes(p.id) ? 'checked' : ''} onchange="toggleArr(state.selectedLabelIds,'${p.id}');render()" /></td>
+                      <td><div class="mono" style="font-weight:800;">${esc(p.trackingId)}</div><div style="font-size:11px;color:#64748B;">${p.weightKg} kg · ${p.serviceSpeed}</div></td>
+                      <td><strong>${esc(p.senderCity)} → ${esc(p.receiverCity)}</strong><div style="font-size:11.5px;color:#64748B;">${esc(p.receiverName)}</div></td>
+                      <td>${statusBadgeHtml(p.status)}</td>
+                      <td>${statusBadgeHtml(p.paymentStatus)}<div class="mono" style="font-size:11.5px;margin-top:3px;">${fmtInr(p.totalAmount)}</div></td>
+                      <td>
+                        <select class="input" style="padding:6px 10px;font-size:12px;width:auto;" onchange="assignRider('${p.id}',this.value)">
+                          <option value="">Unassigned</option>
+                          ${state.riders.map(r => `<option value="${r.id}" ${p.riderId === r.id ? 'selected' : ''}>${esc(r.name)} (${esc(r.vehicle)})</option>`).join('')}
+                        </select>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'COD') {
+        const codList = state.parcels.filter((p) => p.paymentMode === 'COD' && p.status === 'DELIVERED');
+        tabBody = `
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="grid grid-2">
+              ${state.riders.map((r) => {
+                const rParcels = codList.filter((p) => p.riderId === r.id);
+                const cash = rParcels.filter(p => p.paymentStatus === 'COLLECTED_CASH').reduce((s, p) => s + p.codCollectedAmount, 0);
+                const upi = rParcels.filter(p => p.paymentStatus === 'COLLECTED_UPI').reduce((s, p) => s + p.codCollectedAmount, 0);
+                const settled = rParcels.filter(p => p.paymentStatus === 'SETTLED').reduce((s, p) => s + p.codCollectedAmount, 0);
+                return `
+                  <div class="card" style="padding:18px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <div><strong>${esc(r.name)}</strong><div style="font-size:11.5px;color:#64748B;">${esc(r.vehicle)} · ${esc(r.hubCode)}</div></div>
+                      <span class="badge b-pending">Unsettled: ${fmtInr(cash + upi)}</span>
+                    </div>
+                    <div class="grid grid-3" style="margin-top:12px;background:#FAF8FF;padding:10px;border-radius:14px;font-size:12px;gap:8px;">
+                      <div><div style="color:#64748B;">Cash</div><strong class="mono">${fmtInr(cash)}</strong></div>
+                      <div><div style="color:#64748B;">UPI QR</div><strong class="mono">${fmtInr(upi)}</strong></div>
+                      <div><div style="color:#64748B;">Settled</div><strong class="mono" style="color:#047857;">${fmtInr(settled)}</strong></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="card" style="overflow:hidden;">
+              <div style="padding:16px 20px;border-bottom:1px solid #E5E1F2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+                <strong>Delivered COD Parcels Ledger</strong>
+                <button class="btn btn-primary btn-sm" ${state.selectedCodIds.length === 0 ? 'disabled' : ''} onclick="settleSelectedCod()">
+                  Mark Settled (${state.selectedCodIds.length})
+                </button>
+              </div>
+              <div class="mobile-only">
+                ${codList.map((p) => {
+                  const rider = state.riders.find(r => r.id === p.riderId);
+                  const canSettle = ['COLLECTED_CASH','COLLECTED_UPI'].includes(p.paymentStatus);
+                  return `
+                    <div style="padding:14px 16px;border-bottom:1px solid #EDE9FE;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                      <div>
+                        <label style="display:flex;align-items:center;gap:8px;font-weight:800;" class="mono">
+                          ${canSettle ? `<input type="checkbox" ${state.selectedCodIds.includes(p.id) ? 'checked' : ''} onchange="toggleArr(state.selectedCodIds,'${p.id}');render()"/>` : '✓'}
+                          ${esc(p.trackingId)}
+                        </label>
+                        <div style="font-size:12px;color:#64748B;margin-top:3px;">${esc(rider?.name || '—')} · ${statusBadgeHtml(p.paymentStatus)}</div>
+                      </div>
+                      <strong class="mono">${fmtInr(p.codCollectedAmount)}</strong>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <div class="desktop-only" style="overflow-x:auto;">
+                <table>
+                  <thead><tr><th>Sel</th><th>Tracking ID</th><th>Rider</th><th>Collected</th><th>Status</th></tr></thead>
+                  <tbody>
+                    ${codList.map((p) => {
+                      const rider = state.riders.find(r => r.id === p.riderId);
+                      const canSettle = ['COLLECTED_CASH','COLLECTED_UPI'].includes(p.paymentStatus);
+                      return `
+                        <tr>
+                          <td>${canSettle ? `<input type="checkbox" ${state.selectedCodIds.includes(p.id) ? 'checked' : ''} onchange="toggleArr(state.selectedCodIds,'${p.id}');render()"/>` : '✓'}</td>
+                          <td class="mono" style="font-weight:800;">${esc(p.trackingId)}</td>
+                          <td>${esc(rider?.name || '—')}</td>
+                          <td class="mono" style="font-weight:700;">${fmtInr(p.codCollectedAmount)}</td>
+                          <td>${statusBadgeHtml(p.paymentStatus)}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'RATES') {
+        const editR = state.rateRules.find((x) => x.id === state.editingRuleId);
+        tabBody = `
+          <div class="grid grid-12">
+            <form onsubmit="handleSaveRate(event)" class="card col-4" style="padding:20px;display:flex;flex-direction:column;gap:10px;height:fit-content;">
+              <strong style="font-size:15px;">${editR ? 'Edit Rate Slab' : 'Add Rate Slab'}</strong>
+              <input id="rName" class="input" placeholder="Slab Name" value="${esc(editR?.name || '')}" required />
+              <div class="grid grid-2" style="gap:8px;">
+                <select id="rZone" class="input">${['LOCAL','REGIONAL','NATIONAL'].map(z=>`<option ${editR?.zoneTier===z?'selected':''}>${z}</option>`).join('')}</select>
+                <select id="rSpeed" class="input">${['STANDARD','EXPRESS'].map(s=>`<option ${editR?.speed===s?'selected':''}>${s}</option>`).join('')}</select>
+                <div><label class="label">Base ₹</label><input id="rBase" type="number" class="input mono" value="${editR?.base ?? 80}" required /></div>
+                <div><label class="label">Per kg ₹</label><input id="rPerKg" type="number" class="input mono" value="${editR?.perKg ?? 25}" required /></div>
+                <div><label class="label">COD Flat ₹</label><input id="rCodFlat" type="number" class="input mono" value="${editR?.codFlat ?? 40}" required /></div>
+                <div><label class="label">ETA Hrs</label><input id="rHrs" type="number" class="input mono" value="${editR?.hrs ?? 24}" required /></div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">${editR ? 'Update Slab' : 'Save Rate Rule'}</button>
+                ${editR ? `<button type="button" class="btn btn-secondary btn-sm" onclick="state.editingRuleId=null;render()">Cancel</button>` : ''}
+              </div>
+            </form>
+            <div class="card col-8" style="overflow:hidden;">
+              <div class="mobile-only">
+                ${state.rateRules.map((r) => `
+                  <div style="padding:14px 16px;border-bottom:1px solid #EDE9FE;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <div>
+                      <strong style="font-size:13px;">${esc(r.name)}</strong>
+                      <div style="font-size:11.5px;color:#64748B;margin-top:2px;">${r.zoneTier} · ${r.speed} · ${r.minKg}–${r.maxKg} kg</div>
+                      <div class="mono" style="font-size:12px;margin-top:3px;">${fmtInr(r.base)} + ${fmtInr(r.perKg)}/kg · COD ${fmtInr(r.codFlat)}</div>
+                    </div>
+                    <button class="btn btn-tonal btn-sm" onclick="state.editingRuleId='${r.id}';render()">Edit</button>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="desktop-only" style="overflow-x:auto;">
+                <table>
+                  <thead><tr><th>Rule Name</th><th>Zone / Speed</th><th>Weight</th><th>Base + Per Kg</th><th>COD Fee</th><th>Edit</th></tr></thead>
+                  <tbody>
+                    ${state.rateRules.map((r) => `
+                      <tr>
+                        <td><strong>${esc(r.name)}</strong></td>
+                        <td>${r.zoneTier} · ${statusBadgeHtml(r.speed)}</td>
+                        <td class="mono">${r.minKg}–${r.maxKg} kg</td>
+                        <td class="mono">${fmtInr(r.base)} + ${fmtInr(r.perKg)}/kg</td>
+                        <td class="mono">${fmtInr(r.codFlat)} + ${r.codPct}%</td>
+                        <td><button class="btn btn-secondary btn-sm" onclick="state.editingRuleId='${r.id}';render()">Edit</button></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'HUBS') {
+        tabBody = `
+          <div class="grid grid-12">
+            <form onsubmit="handleAddHub(event)" class="card col-4" style="padding:20px;display:flex;flex-direction:column;gap:10px;height:fit-content;">
+              <strong style="font-size:15px;">Add Sort Hub</strong>
+              <input id="hCode" class="input mono" placeholder="Hub Code (e.g. HUB-PNQ-01)" required />
+              <input id="hName" class="input" placeholder="Hub Name" required />
+              <div class="grid grid-2" style="gap:8px;">
+                <input id="hCity" class="input" placeholder="City" required />
+                <input id="hState" class="input" placeholder="State" required />
+                <input id="hPrefix" class="input mono" maxlength="3" placeholder="Prefix (411)" required />
+                <select id="hZone" class="input"><option>SOUTH</option><option>WEST</option><option>NORTH</option><option>EAST</option><option>CENTRAL</option></select>
+              </div>
+              <input id="hAddr" class="input" placeholder="Street Address" required />
+              <button type="submit" class="btn btn-primary btn-sm">Add Hub</button>
+            </form>
+            <div class="col-8 grid grid-2" style="height:fit-content;">
+              ${state.hubs.map((h) => `
+                <div class="card" style="padding:18px;">
+                  <div style="display:flex;justify-content:space-between;"><strong class="mono" style="color:#1D4ED8;">${esc(h.code)}</strong><span class="badge b-hub">${esc(h.zone)} · ${esc(h.prefix)}xxx</span></div>
+                  <div style="font-size:15px;font-weight:800;margin-top:6px;">${esc(h.name)}</div>
+                  <div style="font-size:12.5px;color:#475569;margin-top:3px;">${esc(h.address)}</div>
+                  <div style="font-size:11.5px;color:#64748B;margin-top:4px;">${esc(h.city)}, ${esc(h.state)} (${h.lat}, ${h.lng})</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'STAFF') {
+        tabBody = `
+          <div class="grid grid-12">
+            <form onsubmit="handleAddStaff(event)" class="card col-4" style="padding:20px;display:flex;flex-direction:column;gap:10px;height:fit-content;">
+              <strong style="font-size:15px;">Provision Staff Account</strong>
+              <input id="stName" class="input" placeholder="Full Name" required />
+              <input id="stEmail" type="email" class="input" placeholder="Email" required />
+              <input id="stPhone" class="input mono" maxlength="10" placeholder="10-digit Mobile" required />
+              <select id="stRole" class="input"><option value="RIDER">RIDER</option><option value="HUB_STAFF">HUB_STAFF</option><option value="ADMIN">ADMIN</option></select>
+              <select id="stHub" class="input"><option value="—">No Hub</option>${state.hubs.map(h=>`<option value="${h.code}">${h.code} — ${h.city}</option>`).join('')}</select>
+              <input id="stVehicle" class="input mono" placeholder="Vehicle No (if Rider)" />
+              <button type="submit" class="btn btn-primary btn-sm">Create Staff User</button>
+            </form>
+            <div class="card col-8" style="overflow:hidden;">
+              <div class="mobile-only">
+                ${state.staffUsers.map((u) => `
+                  <div style="padding:14px 16px;border-bottom:1px solid #EDE9FE;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <div>
+                      <strong>${esc(u.name)}</strong> <span class="badge ${u.active?'b-paid':'b-failed'}">${u.active?'ACTIVE':'DISABLED'}</span>
+                      <div style="font-size:11.5px;color:#64748B;margin-top:3px;">${u.role} · ${esc(u.hubCode)} · ${esc(u.phone)}</div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="toggleStaff('${u.id}')">${u.active?'Disable':'Enable'}</button>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="desktop-only" style="overflow-x:auto;">
+                <table>
+                  <thead><tr><th>Staff</th><th>Role</th><th>Hub / Vehicle</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody>
+                    ${state.staffUsers.map((u) => `
+                      <tr>
+                        <td><strong>${esc(u.name)}</strong><div style="font-size:11.5px;color:#64748B;">${esc(u.email)} · ${esc(u.phone)}</div></td>
+                        <td><strong>${esc(u.role)}</strong></td>
+                        <td>${esc(u.hubCode)} ${u.vehicle ? `<div class="mono" style="font-size:11px;color:#64748B;">${esc(u.vehicle)}</div>` : ''}</td>
+                        <td><span class="badge ${u.active?'b-paid':'b-failed'}">${u.active?'ACTIVE':'DISABLED'}</span></td>
+                        <td><button class="btn btn-secondary btn-sm" onclick="toggleStaff('${u.id}')">${u.active?'Deactivate':'Activate'}</button></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.adminTab === 'WHATSAPP') {
+        tabBody = `
+          <div class="card" style="overflow:hidden;">
+            <div class="mobile-only">
+              ${state.notifications.map((n) => `
+                <div style="padding:14px 16px;border-bottom:1px solid #EDE9FE;display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="mono" style="font-weight:800;">${esc(n.trackingId)}</span>
+                    ${statusBadgeHtml(n.status)}
+                  </div>
+                  <div style="font-size:12px;"><strong>${esc(n.event)}</strong> · +91 ${esc(n.phone)}</div>
+                  <div style="font-size:12px;color:#475569;">${esc(n.msg)}</div>
+                  <button class="btn btn-secondary btn-sm" onclick="retryWa('${n.id}')">Retry (${n.retries})</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="desktop-only" style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Tracking ID</th><th>Template / Preview</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                  ${state.notifications.map((n) => `
+                    <tr>
+                      <td class="mono" style="font-weight:800;">${esc(n.trackingId)}</td>
+                      <td><strong>${esc(n.event)}</strong> <span class="mono" style="font-size:11px;color:#64748B;">(${esc(n.template)})</span><div style="font-size:12px;color:#475569;margin-top:2px;">${esc(n.msg)}</div></td>
+                      <td class="mono">+91 ${esc(n.phone)}</td>
+                      <td>${statusBadgeHtml(n.status)}</td>
+                      <td><button class="btn btn-secondary btn-sm" onclick="retryWa('${n.id}')">Retry (${n.retries})</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        tabBody = `
+          <div class="card" style="overflow:hidden;">
+            <div class="mobile-only">
+              ${state.auditLogs.map((a) => `
+                <div style="padding:14px 16px;border-bottom:1px solid #EDE9FE;display:flex;flex-direction:column;gap:4px;">
+                  <div style="display:flex;justify-content:space-between;"><strong class="mono" style="font-size:12px;">${esc(a.action)}</strong><span class="mono" style="font-size:11px;color:#64748B;">${fmtTime(a.at)}</span></div>
+                  <div style="font-size:12px;color:#334155;">${esc(a.actor)}</div>
+                  <div style="font-size:12px;color:#64748B;">${esc(a.details)}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="desktop-only" style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
+                <tbody>
+                  ${state.auditLogs.map((a) => `
+                    <tr>
+                      <td class="mono" style="font-size:11.5px;color:#64748B;">${fmtTime(a.at)}</td>
+                      <td><strong>${esc(a.actor)}</strong></td>
+                      <td class="mono" style="font-weight:700;">${esc(a.action)}</td>
+                      <td style="font-size:12.5px;">${esc(a.details)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="anim-enter" style="display:flex;flex-direction:column;gap:20px;">
+          <div>
+            <h1 style="margin:0;font-size:24px;font-weight:800;">Admin Operations Console</h1>
+            <p style="margin:2px 0 0;font-size:13px;color:#64748B;">Shipments, bulk QR labels, COD reconciliation ledger, rate slabs, hubs, staff &amp; WhatsApp logs</p>
+          </div>
+
+          <div class="grid grid-kpis-5">
+            <div class="card-asymmetric" style="padding:18px;background:var(--m3-surface-low);border:none;">
+              <div style="font-size:11.5px;color:var(--m3-on-surface-variant);font-weight:800;">Total Parcels</div>
+              <div class="mono" style="font-size:23px;font-weight:800;margin-top:6px;">${total}</div>
+            </div>
+            <div class="card-asymmetric" style="padding:18px;background:var(--m3-primary-container);border:none;color:var(--m3-on-primary-container);">
+              <div style="font-size:11.5px;font-weight:800;opacity:0.85;">In Transit</div>
+              <div class="mono" style="font-size:23px;font-weight:800;margin-top:6px;">${inTransit}</div>
+            </div>
+            <div class="card-asymmetric" style="padding:18px;background:var(--m3-tertiary-container);border:none;color:var(--m3-on-tertiary-container);">
+              <div style="font-size:11.5px;font-weight:800;opacity:0.85;">Delivered</div>
+              <div class="mono" style="font-size:23px;font-weight:800;margin-top:6px;">${delivered}</div>
+            </div>
+            <div class="card-asymmetric" style="padding:18px;background:var(--m3-coral-container);border:none;color:var(--m3-on-coral-container);">
+              <div style="font-size:11.5px;font-weight:800;opacity:0.85;">Unsettled COD</div>
+              <div class="mono" style="font-size:20px;font-weight:800;margin-top:6px;">${fmtInr(unsettledCod)}</div>
+            </div>
+            <div class="card-asymmetric" style="padding:18px;background:var(--m3-secondary-container);border:none;color:var(--m3-on-secondary-container);">
+              <div style="font-size:11.5px;font-weight:800;opacity:0.85;">Settled COD</div>
+              <div class="mono" style="font-size:20px;font-weight:800;margin-top:6px;">${fmtInr(settledCod)}</div>
+            </div>
+          </div>
+
+          <div class="pill-group">
+            ${[
+              ['SHIPMENTS', 'Shipments & Labels'],
+              ['COD', 'COD Reconciliation'],
+              ['RATES', 'Rate Slabs'],
+              ['HUBS', 'Hubs'],
+              ['STAFF', 'Staff & Users'],
+              ['WHATSAPP', 'WhatsApp Logs'],
+              ['AUDIT', 'Audit Logs'],
+            ].map(([id, lbl]) => `<button class="pill-tab ${state.adminTab === id ? 'active-blue' : ''}" onclick="state.adminTab='${id}';render()">${lbl}</button>`).join('')}
+          </div>
+
+          ${tabBody}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. ACTIONS & INTERACTIVE MODALS (BOOKING, QR SCAN, POD, RECEIPT, LABELS)
+    // =========================================================================
+    function switchRole(r) {
+      state.activeRole = r;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectTracked(id) {
+      state.trackedId = id;
+      render();
+    }
+
+    function handleTrackSearch(e) {
+      e.preventDefault();
+      const val = document.getElementById('trackSearchInput').value.trim().toUpperCase();
+      const found = state.parcels.find((p) => p.trackingId === val);
+      if (!found) return showToast(`Tracking ID ${val} not found`, true);
+      state.trackedId = found.trackingId;
+      render();
+    }
+
+    function handleQuoteCalc(e) {
+      e.preventDefault();
+      const s = document.getElementById('qSenderPin').value.trim();
+      const r = document.getElementById('qRecvPin').value.trim();
+      const w = Number(document.getElementById('qWeight').value);
+      const sp = document.getElementById('qSpeed').value;
+      const pm = document.getElementById('qPay').value;
+      const dv = Number(document.getElementById('qVal').value || 0);
+      if (!/^[1-9]\d{5}$/.test(s) || !/^[1-9]\d{5}$/.test(r)) return showToast('Enter valid 6-digit Indian pincodes', true);
+      state.quoteResult = computeRate(s, r, w, sp, pm, dv);
+      render();
+    }
+
+    function updateBookingPreview() {
+      const box = document.getElementById('bookingQuoteBox');
+      if (!box) return;
+      const s = document.getElementById('bSPin')?.value || '560038';
+      const r = document.getElementById('bRPin')?.value || '400050';
+      const w = Number(document.getElementById('bWeight')?.value || 1);
+      const sp = state.bookingSpeed || 'EXPRESS';
+      const pm = state.bookingPayMode || 'PREPAID_UPI';
+      const dv = Number(document.getElementById('bVal')?.value || 0);
+      if (!/^[1-9]\d{5}$/.test(s) || !/^[1-9]\d{5}$/.test(r) || w <= 0) {
+        box.innerHTML = '<div style="font-size:13px;color:#64748B;">Enter valid 6-digit pincodes and weight to preview fare.</div>';
+        return;
+      }
+      const q = computeRate(s, r, w, sp, pm, dv);
+      box.innerHTML = `
+        <div style="font-size:15px;font-weight:800;margin-bottom:12px;">Live Rate Breakdown</div>
+        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:12px;margin-bottom:12px;font-size:12px;">
+          <strong>${esc(q.rule.name)}</strong><div style="color:#64748B;">Zone: ${q.zoneTier} · ETA ~${q.rule.hrs} hrs</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12.5px;">
+          <span>Base Fare</span><span class="mono">${fmtInr(q.baseFare)}</span>
+          <span>Weight Charge (${q.extraKg} kg)</span><span class="mono">${fmtInr(q.weightCharge)}</span>
+          ${q.codFee > 0 ? `<span>COD Fee</span><span class="mono">${fmtInr(q.codFee)}</span>` : ''}
+          <span>GST (${q.rule.gst}%)</span><span class="mono">${fmtInr(q.gstAmount)}</span>
+          <strong style="border-top:1px solid #E2E8F0;padding-top:8px;">Total Payable</strong>
+          <strong class="mono" style="border-top:1px solid #E2E8F0;padding-top:8px;font-size:17px;color:#1D4ED8;">${fmtInr(q.totalAmount)}</strong>
+        </div>
+      `;
+    }
+
+    function handleBookParcel(e) {
+      e.preventDefault();
+      const sPhone = document.getElementById('bSPhone').value.trim();
+      const rPhone = document.getElementById('bRPhone').value.trim();
+      const sPin = document.getElementById('bSPin').value.trim();
+      const rPin = document.getElementById('bRPin').value.trim();
+      const w = Number(document.getElementById('bWeight').value);
+      if (!/^[6-9]\d{9}$/.test(sPhone) || !/^[6-9]\d{9}$/.test(rPhone)) return showToast('Enter valid 10-digit Indian mobile numbers (6-9)', true);
+      if (!/^[1-9]\d{5}$/.test(sPin) || !/^[1-9]\d{5}$/.test(rPin)) return showToast('Enter valid 6-digit Indian pincodes', true);
+
+      const sp = state.bookingSpeed || 'EXPRESS';
+      const pm = state.bookingPayMode || 'PREPAID_UPI';
+      const dv = Number(document.getElementById('bVal').value || 0);
+      const q = computeRate(sPin, rPin, w, sp, pm, dv);
+      const trk = genTrackingId();
+      const podOtp = String(Math.floor(1000 + Math.random() * 9000));
+      const destHub = state.hubs.find((h) => h.prefix === rPin.slice(0, 3)) || state.hubs[1];
+
+      const newParcel = {
+        id: 'p_' + Date.now(),
+        trackingId: trk,
+        qrToken: genQrToken(trk),
+        senderName: document.getElementById('bSName').value.trim(),
+        senderPhone: sPhone,
+        senderCity: document.getElementById('bSCity').value.trim(),
+        senderPincode: sPin,
+        senderAddress: document.getElementById('bSAddr').value.trim(),
+        receiverName: document.getElementById('bRName').value.trim(),
+        receiverPhone: rPhone,
+        receiverCity: document.getElementById('bRCity').value.trim(),
+        receiverPincode: rPin,
+        receiverAddress: document.getElementById('bRAddr').value.trim(),
+        weightKg: w,
+        description: document.getElementById('bDesc').value.trim(),
+        declaredValue: dv,
+        serviceSpeed: sp,
+        zoneTier: q.zoneTier,
+        originHubCode: 'HUB-BLR-01',
+        destHubCode: destHub.code,
+        currentHubCode: 'HUB-BLR-01',
+        riderId: 'r1',
+        status: 'BOOKED',
+        paymentMode: pm,
+        paymentStatus: pm === 'COD' ? 'PENDING_COD' : 'PENDING',
+        baseFare: q.baseFare,
+        weightCharge: q.weightCharge,
+        codFee: q.codFee,
+        gstAmount: q.gstAmount,
+        totalAmount: q.totalAmount,
+        codAmountDue: pm === 'COD' ? q.totalAmount : 0,
+        codCollectedAmount: 0,
+        podOtp,
+        etaHours: q.rule.hrs,
+        createdAt: Date.now(),
+        events: [{ status: 'BOOKED', at: Date.now(), actor: 'Customer Portal', hub: 'HUB-BLR-01', notes: `Booked ${sp} (${pm})` }],
+      };
+
+      state.parcels.unshift(newParcel);
+      state.notifications.unshift({
+        id: 'n_' + Date.now(), trackingId: trk, phone: sPhone, event: 'BOOKED', template: 'Vetri Vinayaga_booking_confirmed',
+        status: 'SENT', retries: 0, msg: `Parcel ${trk} booked (${fmtInr(q.totalAmount)}).`
+      });
+      state.trackedId = trk;
+      showToast(`Shipment ${trk} booked!`);
+      state.customerTab = 'ORDERS';
+      render();
+      if (pm === 'PREPAID_UPI') openUpiModal(newParcel.id);
+    }
+
+    function openUpiModal(parcelId) {
+      const p = state.parcels.find((x) => x.id === parcelId);
+      if (!p) return;
+      const upiUri = `upi://pay?pa=Vetri Vinayaga@okicici&pn=Vetri Vinayaga&am=${p.totalAmount.toFixed(2)}&cu=INR&tn=Prepaid%20${p.trackingId}`;
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop">
+          <div class="modal-box" style="max-width:440px;padding:24px;text-align:center;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <strong style="font-size:16px;">Prepaid UPI Checkout</strong>
+              <button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            <div style="background:#F8FAFC;border-radius:18px;padding:12px;font-size:12.5px;margin-bottom:14px;">
+              <div>Tracking: <strong class="mono">${esc(p.trackingId)}</strong></div>
+              <div>Amount Due: <strong class="mono" style="font-size:16px;color:#1D4ED8;">${fmtInr(p.totalAmount)}</strong></div>
+            </div>
+            <div style="display:flex;justify-content:center;margin:12px 0;">${renderQrSvg(upiUri, 170)}</div>
+            <div style="font-size:11px;color:#64748B;margin-bottom:14px;">Scan with GPay / PhonePe / Paytm</div>
+            <button class="btn btn-primary" style="width:100%;" onclick="confirmDemoWebhook('${p.id}')">Simulate Verified Payment Webhook</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmDemoWebhook(parcelId) {
+      const p = state.parcels.find((x) => x.id === parcelId);
+      if (p) {
+        p.paymentStatus = 'PAID';
+        state.auditLogs.unshift({ at: Date.now(), actor: 'WEBHOOK_GATEWAY', action: 'PAYMENT_WEBHOOK_SUCCESS', details: `HMAC-SHA256 verified for ${p.trackingId} (${fmtInr(p.totalAmount)})` });
+        showToast(`Payment confirmed for ${p.trackingId}`);
+      }
+      closeModal();
+      render();
+    }
+
+    function handleScanForm(e, role) {
+      e.preventDefault();
+      const status = document.getElementById('scanStatus').value;
+      const token = document.getElementById('scanTokenInput').value.trim();
+      performScan(token, status, role);
+    }
+
+    function performScan(tokenOrId, status, role) {
+      const key = tokenOrId + ':' + status;
+      const last = state.lastCooldownMap[key] || 0;
+      if (Date.now() - last < 60000) {
+        return showToast(`Duplicate ${status} scan blocked by 60-second cooldown!`, true);
+      }
+
+      if (state.offlineMode) {
+        state.offlineQueue.push({ tokenOrId, status, role, at: Date.now() });
+        state.lastCooldownMap[key] = Date.now();
+        showToast(`Saved offline (${state.offlineQueue.length} queued). Toggle Online to auto-sync.`);
+        render();
+        return;
+      }
+
+      const cleanId = tokenOrId.startsWith('PF1|') ? tokenOrId.split('|')[1] : tokenOrId.toUpperCase();
+      const p = state.parcels.find((x) => x.trackingId === cleanId);
+      if (!p) return showToast('Invalid or unrecognized QR token', true);
+      if (p.status === 'DELIVERED') return showToast('Parcel already delivered', true);
+
+      state.lastCooldownMap[key] = Date.now();
+      p.status = status;
+      p.events.push({
+        status, at: Date.now(), actor: role === 'HUB_STAFF' ? 'Karthik Nair (HUB_STAFF)' : 'Rohan Sharma (RIDER)',
+        hub: 'HUB-BLR-01', lat: state.riderLocation.lat, lng: state.riderLocation.lng,
+        notes: `Logged via signed QR verification`
+      });
+      if (status === 'OUT_FOR_DELIVERY') {
+        state.notifications.unshift({
+          id: 'n_' + Date.now(), trackingId: p.trackingId, phone: p.receiverPhone, event: 'OUT_FOR_DELIVERY',
+          template: 'Vetri Vinayaga_out_for_delivery', status: 'SENT', retries: 0,
+          msg: `Parcel ${p.trackingId} is Out for Delivery. POD OTP: ${p.podOtp}`
+        });
+      }
+      state.auditLogs.unshift({ at: Date.now(), actor: role, action: `SCAN_${status}`, details: `${p.trackingId} verified` });
+      showToast(`Logged ${status.replaceAll('_', ' ')} for ${p.trackingId}`);
+      render();
+    }
+
+    function syncOfflineScans() {
+      const items = [...state.offlineQueue];
+      state.offlineQueue = [];
+      items.forEach((it) => {
+        const cleanId = it.tokenOrId.startsWith('PF1|') ? it.tokenOrId.split('|')[1] : it.tokenOrId.toUpperCase();
+        const p = state.parcels.find((x) => x.trackingId === cleanId);
+        if (p && p.status !== 'DELIVERED') {
+          p.status = it.status;
+          p.events.push({ status: it.status, at: it.at, actor: `${it.role} (Offline Synced)`, hub: 'HUB-BLR-01', notes: 'Auto-synced with idempotency key' });
+        }
+      });
+      showToast(`Auto-synced ${items.length} offline scan(s)!`);
+      render();
+    }
+
+    function toggleRiderGps() {
+      state.gpsSharing = !state.gpsSharing;
+      if (state.gpsSharing) {
+        state.riderLocation = { lat: 12.938 + (Math.random() - 0.5) * 0.01, lng: 77.628 + (Math.random() - 0.5) * 0.01, updatedAt: new Date().toISOString() };
+        showToast(`GPS shared: ${state.riderLocation.lat.toFixed(4)}, ${state.riderLocation.lng.toFixed(4)}`);
+      }
+      render();
+    }
+
+    function openPodModal(parcelId) {
+      const p = state.parcels.find((x) => x.id === parcelId);
+      if (!p) return;
+      const codUpiUri = `upi://pay?pa=Vetri Vinayaga@okicici&pn=Vetri Vinayaga&am=${p.codAmountDue.toFixed(2)}&cu=INR&tn=COD%20${p.trackingId}`;
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop">
+          <form onsubmit="submitPod(event,'${p.id}')" class="modal-box" style="max-width:500px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong style="font-size:16px;">Complete Delivery (POD)</strong><div class="mono" style="font-size:12px;color:#64748B;">${esc(p.trackingId)}</div></div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+
+            ${p.paymentMode === 'COD' ? `
+              <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:18px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-bottom:8px;">
+                  <span>COD Collection Due</span><span class="mono">${fmtInr(p.codAmountDue)}</span>
+                </div>
+                <select id="podCodMethod" class="input" onchange="document.getElementById('codQrBox').style.display=this.value==='COLLECTED_UPI'?'flex':'none'">
+                  <option value="COLLECTED_CASH">Cash Collected (COLLECTED_CASH)</option>
+                  <option value="COLLECTED_UPI">Parcel-Linked UPI QR (COLLECTED_UPI)</option>
+                </select>
+                <div id="codQrBox" style="display:none;flex-direction:column;align-items:center;gap:6px;margin-top:10px;background:#fff;padding:10px;border-radius:14px;">
+                  ${renderQrSvg(codUpiUri, 130)}
+                  <span class="mono" style="font-size:11px;">Linked to ${esc(p.trackingId)}</span>
+                </div>
+              </div>
+            ` : ''}
+
+            <div>
+              <label class="label">Proof of Delivery Method</label>
+              <select id="podMethod" class="input" onchange="togglePodFields()">
+                <option value="OTP">Receiver OTP (Demo OTP: ${esc(p.podOtp)})</option>
+                <option value="SIGNATURE">Receiver Signature Pad</option>
+                <option value="PHOTO">Delivery Photo Proof</option>
+              </select>
+            </div>
+
+            <div id="podOtpField">
+              <label class="label">4-Digit Receiver OTP</label>
+              <input id="podOtpVal" class="input mono" maxlength="4" value="${esc(p.podOtp)}" />
+            </div>
+
+            <div id="podSigField" style="display:none;">
+              <div style="display:flex;justify-content:space-between;"><label class="label">Draw Receiver Signature</label><button type="button" onclick="clearSig()" style="background:none;border:none;color:#2563EB;font-size:11.5px;cursor:pointer;">Clear</button></div>
+              <canvas id="sigCanvas" width="440" height="120" style="width:100%;border:1px solid #CBD5E1;border-radius:14px;background:#F8FAFC;cursor:crosshair;touch-action:none;"></canvas>
+            </div>
+
+            <div id="podPhotoField" style="display:none;">
+              <label class="label">Attach / Capture Delivery Photo</label>
+              <input type="file" accept="image/*" class="input" />
+            </div>
+
+            <div>
+              <label class="label">Received By</label>
+              <input id="podRecip" class="input" value="${esc(p.receiverName)}" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Confirm Delivery &amp; Record POD</button>
+          </form>
+        </div>
+      `;
+      initSigCanvas();
+    }
+
+    function togglePodFields() {
+      const m = document.getElementById('podMethod').value;
+      document.getElementById('podOtpField').style.display = m === 'OTP' ? 'block' : 'none';
+      document.getElementById('podSigField').style.display = m === 'SIGNATURE' ? 'block' : 'none';
+      document.getElementById('podPhotoField').style.display = m === 'PHOTO' ? 'block' : 'none';
+    }
+
+    function initSigCanvas() {
+      const c = document.getElementById('sigCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      let drawing = false;
+      const pos = (e) => {
+        const r = c.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return [t.clientX - r.left, t.clientY - r.top];
+      };
+      c.onmousedown = c.ontouchstart = (e) => { drawing = true; const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); };
+      c.onmousemove = c.ontouchmove = (e) => { if (!drawing) return; const [x, y] = pos(e); ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.strokeStyle = '#0F172A'; ctx.lineTo(x, y); ctx.stroke(); };
+      c.onmouseup = c.onmouseleave = c.ontouchend = () => { drawing = false; };
+    }
+    function clearSig() {
+      const c = document.getElementById('sigCanvas');
+      if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
+
+    function submitPod(e, parcelId) {
+      e.preventDefault();
+      const p = state.parcels.find((x) => x.id === parcelId);
+      const m = document.getElementById('podMethod').value;
+      if (m === 'OTP' && document.getElementById('podOtpVal').value.trim() !== p.podOtp) {
+        return showToast('Incorrect receiver POD OTP', true);
+      }
+      p.status = 'DELIVERED';
+      p.podMethod = m;
+      p.podRecipient = document.getElementById('podRecip').value.trim();
+      p.etaHours = 0;
+      if (p.paymentMode === 'COD') {
+        const cm = document.getElementById('podCodMethod').value;
+        p.paymentStatus = cm;
+        p.codCollectedAmount = p.codAmountDue;
+      }
+      p.events.push({
+        status: 'DELIVERED', at: Date.now(), actor: 'Rohan Sharma (RIDER)', hub: p.destHubCode,
+        notes: `Delivered to ${p.podRecipient} (POD: ${m})`
+      });
+      state.notifications.unshift({
+        id: 'n_' + Date.now(), trackingId: p.trackingId, phone: p.receiverPhone, event: 'DELIVERED',
+        template: 'Vetri Vinayaga_delivered_pod', status: 'SENT', retries: 0,
+        msg: `Delivered ${p.trackingId} to ${p.podRecipient} (${m}).`
+      });
+      closeModal();
+      showToast(`Delivery completed for ${p.trackingId}!`);
+      render();
+    }
+
+    function openReceiptModal(parcelId) {
+      const p = state.parcels.find((x) => x.id === parcelId);
+      if (!p) return;
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop">
+          <div class="modal-box" style="max-width:640px;padding:26px;">
+            <div class="no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #E2E8F0;padding-bottom:14px;margin-bottom:18px;">
+              <strong style="font-size:16px;">Digital Shipment Receipt</strong>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-secondary btn-sm" onclick="downloadReceiptTxt('${p.id}')">Download</button>
+                <button class="btn btn-primary btn-sm" onclick="window.print()">Print / PDF</button>
+                <button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px;">
+              <div>
+                <div style="font-size:19px;font-weight:800;">Vetri Vinayaga Logistics Pvt. Ltd.</div>
+                <div style="font-size:12px;color:#64748B;">Tax Invoice &amp; Waybill Summary</div>
+                <div class="mono" style="font-size:12.5px;margin-top:8px;">Tracking: <strong>${esc(p.trackingId)}</strong></div>
+              </div>
+              ${renderQrSvg(p.qrToken, 88)}
+            </div>
+            <div class="grid grid-2" style="gap:12px;margin-bottom:16px;font-size:12.5px;">
+              <div style="background:#F8FAFC;padding:12px;border-radius:16px;"><strong>Sender:</strong> ${esc(p.senderName)}<br/>${esc(p.senderAddress)}, ${esc(p.senderCity)} - ${esc(p.senderPincode)}<br/><span class="mono">+91 ${esc(p.senderPhone)}</span></div>
+              <div style="background:#F8FAFC;padding:12px;border-radius:16px;"><strong>Receiver:</strong> ${esc(p.receiverName)}<br/>${esc(p.receiverAddress)}, ${esc(p.receiverCity)} - ${esc(p.receiverPincode)}<br/><span class="mono">+91 ${esc(p.receiverPhone)}</span></div>
+            </div>
+            <table style="border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;">
+              <tbody>
+                <tr><td>Base Fare (${esc(p.zoneTier)} · ${esc(p.serviceSpeed)})</td><td class="mono" style="text-align:right;">${fmtInr(p.baseFare)}</td></tr>
+                <tr><td>Weight Charge (${p.weightKg} kg)</td><td class="mono" style="text-align:right;">${fmtInr(p.weightCharge)}</td></tr>
+                ${p.codFee > 0 ? `<tr><td>COD Handling Fee</td><td class="mono" style="text-align:right;">${fmtInr(p.codFee)}</td></tr>` : ''}
+                <tr><td>GST (18%)</td><td class="mono" style="text-align:right;">${fmtInr(p.gstAmount)}</td></tr>
+                <tr style="background:#0F172A;color:#fff;"><td><strong>Total (${esc(p.paymentMode)} · ${esc(p.paymentStatus)})</strong></td><td class="mono" style="text-align:right;font-size:16px;font-weight:800;">${fmtInr(p.totalAmount)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openLabelsModal(ids) {
+      const list = state.parcels.filter((p) => ids.includes(p.id));
+      window.__labelIds = ids;
+      window.__labelLayout = window.__labelLayout || 'A4';
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop">
+          <div class="modal-box" style="max-width:920px;padding:24px;">
+            <div class="no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #E2E8F0;padding-bottom:14px;margin-bottom:18px;">
+              <div><strong>Printable QR Shipping Labels (${list.length})</strong><div style="font-size:12px;color:#64748B;">Signed PF1| QR labels for A4 sheets or 4×6 Thermal printers</div></div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <div class="pill-group">
+                  <button class="pill-tab ${window.__labelLayout==='A4'?'active':''}" onclick="window.__labelLayout='A4';openLabelsModal(window.__labelIds)">A4 Sheet (2×4)</button>
+                  <button class="pill-tab ${window.__labelLayout==='THERMAL'?'active':''}" onclick="window.__labelLayout='THERMAL';openLabelsModal(window.__labelIds)">Thermal 4×6</button>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="window.print()">Print Labels</button>
+                <button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+              </div>
+            </div>
+            <div class="${window.__labelLayout==='A4'?'label-grid-a4 grid grid-2':'label-grid-thermal'}" style="gap:14px;">
+              ${list.map((p) => `
+                <div class="label-card" style="border:2px solid #0F172A;border-radius:16px;padding:16px;background:#fff;${window.__labelLayout==='THERMAL'?'max-width:360px;margin:0 auto 16px;':''}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0F172A;padding-bottom:8px;">
+                    <strong style="font-size:13px;">Vetri Vinayaga</strong>
+                    <div style="display:flex;gap:6px;">
+                      <span style="background:#0F172A;color:#fff;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:800;">${esc(p.serviceSpeed)}</span>
+                      <span style="border:1px solid #0F172A;padding:2px 8px;border-radius:4px;font-size:10.5px;font-weight:800;background:${p.paymentMode==='COD'?'#FEF3C7':'#D1FAE5'};">${p.paymentMode==='COD'?`COD ${fmtInr(p.codAmountDue)}`:'PREPAID'}</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;">
+                    <div>
+                      <div class="mono" style="font-size:14px;font-weight:800;">${esc(p.trackingId)}</div>
+                      <div style="font-size:12px;font-weight:700;margin-top:3px;">${esc(p.originHubCode)} → ${esc(p.destHubCode)}</div>
+                      <div style="font-size:11.5px;color:#475569;">${esc(p.zoneTier)} · ${p.weightKg} kg</div>
+                    </div>
+                    ${renderQrSvg(p.qrToken, 86)}
+                  </div>
+                  <div class="grid grid-2" style="border-top:1px solid #CBD5E1;padding-top:10px;font-size:11.5px;gap:10px;">
+                    <div><div style="font-size:10px;font-weight:800;color:#64748B;">FROM</div><strong>${esc(p.senderName)}</strong><div>${esc(p.senderCity)} - ${esc(p.senderPincode)}</div></div>
+                    <div><div style="font-size:10px;font-weight:800;color:#64748B;">DELIVER TO</div><strong>${esc(p.receiverName)}</strong><div>${esc(p.receiverAddress)}, ${esc(p.receiverCity)} - ${esc(p.receiverPincode)}</div></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function assignRider(parcelId, riderId) {
+      const p = state.parcels.find((x) => x.id === parcelId);
+      if (p) { p.riderId = riderId || null; showToast('Rider assignment updated'); render(); }
+    }
+
+    function toggleArr(arr, id) {
+      const idx = arr.indexOf(id);
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(id);
+    }
+
+    function settleSelectedCod() {
+      let count = 0;
+      state.parcels.forEach((p) => {
+        if (state.selectedCodIds.includes(p.id) && ['COLLECTED_CASH','COLLECTED_UPI'].includes(p.paymentStatus)) {
+          p.paymentStatus = 'SETTLED';
+          count++;
+        }
+      });
+      state.selectedCodIds = [];
+      state.auditLogs.unshift({ at: Date.now(), actor: 'Ananya Verma (ADMIN)', action: 'COD_SETTLED', details: `Settled ${count} collected COD parcel(s)` });
+      showToast(`Marked ${count} COD parcel(s) as SETTLED`);
+      render();
+    }
+
+    function handleSaveRate(e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('rName').value.trim(),
+        zoneTier: document.getElementById('rZone').value,
+        speed: document.getElementById('rSpeed').value,
+        minKg: 0, maxKg: 50,
+        base: Number(document.getElementById('rBase').value),
+        perKg: Number(document.getElementById('rPerKg').value),
+        codFlat: Number(document.getElementById('rCodFlat').value),
+        codPct: 1.5, gst: 18,
+        hrs: Number(document.getElementById('rHrs').value),
+      };
+      if (state.editingRuleId) {
+        const idx = state.rateRules.findIndex((r) => r.id === state.editingRuleId);
+        if (idx >= 0) state.rateRules[idx] = { ...state.rateRules[idx], ...data };
+        state.editingRuleId = null;
+        showToast('Rate slab updated!');
+      } else {
+        state.rateRules.push({ id: 'rr_' + Date.now(), ...data });
+        showToast('New rate slab saved!');
+      }
+      render();
+    }
+
+    function handleAddHub(e) {
+      e.preventDefault();
+      state.hubs.push({
+        id: 'h_' + Date.now(),
+        code: document.getElementById('hCode').value.trim().toUpperCase(),
+        name: document.getElementById('hName').value.trim(),
+        city: document.getElementById('hCity').value.trim(),
+        state: document.getElementById('hState').value.trim(),
+        prefix: document.getElementById('hPrefix').value.trim(),
+        zone: document.getElementById('hZone').value,
+        address: document.getElementById('hAddr').value.trim(),
+        lat: 18.5204, lng: 73.8567,
+      });
+      showToast('New Sort Hub added!');
+      render();
+    }
+
+    function handleAddStaff(e) {
+      e.preventDefault();
+      const phone = document.getElementById('stPhone').value.trim();
+      if (!/^[6-9]\d{9}$/.test(phone)) return showToast('Enter valid 10-digit Indian mobile', true);
+      const role = document.getElementById('stRole').value;
+      const hubCode = document.getElementById('stHub').value;
+      const vehicle = document.getElementById('stVehicle').value.trim().toUpperCase();
+      const name = document.getElementById('stName').value.trim();
+      const email = document.getElementById('stEmail').value.trim();
+      const id = 'u_' + Date.now();
+      state.staffUsers.unshift({ id, name, email, phone, role, hubCode, vehicle, active: true });
+      if (role === 'RIDER') {
+        state.riders.push({ id, name, phone, vehicle: vehicle || 'NEW-RIDER', hubCode });
+      }
+      showToast(`${role} account provisioned for ${name}`);
+      render();
+    }
+
+    function toggleStaff(id) {
+      const u = state.staffUsers.find((x) => x.id === id);
+      if (u) {
+        u.active = !u.active;
+        showToast(`${u.name} ${u.active ? 'activated' : 'deactivated'}`);
+        render();
+      }
+    }
+
+    function downloadReceiptTxt(parcelId) {
+      const p = state.parcels.find((x) => x.id === parcelId);
+      if (!p) return;
+      const text = [
+        'Vetri Vinayaga LOGISTICS — DIGITAL TAX RECEIPT',
+        `Tracking ID: ${p.trackingId}`,
+        `Status: ${p.status} | Payment: ${p.paymentMode} (${p.paymentStatus})`,
+        `Sender: ${p.senderName} (${p.senderPhone}) - ${p.senderAddress}, ${p.senderCity} ${p.senderPincode}`,
+        `Receiver: ${p.receiverName} (${p.receiverPhone}) - ${p.receiverAddress}, ${p.receiverCity} ${p.receiverPincode}`,
+        `Base Fare: ${fmtInr(p.baseFare)} | Weight: ${fmtInr(p.weightCharge)} | COD Fee: ${fmtInr(p.codFee)} | GST: ${fmtInr(p.gstAmount)}`,
+        `TOTAL AMOUNT: ${fmtInr(p.totalAmount)}`,
+      ].join('\n');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${p.trackingId}-receipt.txt`; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function toggleCameraScanner() {
+      if (state.cameraActive) {
+        if (window.__camStream) {
+          window.__camStream.getTracks().forEach((t) => t.stop());
+          window.__camStream = null;
+        }
+        state.cameraActive = false;
+        render();
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia) {
+        return showToast('Camera API unavailable in this browser context — use Quick-fill QR chips below', true);
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        window.__camStream = stream;
+        state.cameraActive = true;
+        render();
+        const vid = document.getElementById('cameraVideoEl');
+        if (vid) vid.srcObject = stream;
+      } catch {
+        showToast('Camera permission denied or no webcam found — use Quick-fill QR chips below', true);
+      }
+    }
+
+    function openAuthModal(activeTab = 'PASS') {
+      window.__authTab = activeTab;
+      const u = state.currentUser;
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="modal-backdrop">
+          <div class="modal-box" style="max-width:460px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div><strong style="font-size:17px;">Account, Auth &amp; Privacy</strong><div style="font-size:11.5px;color:#64748B;">RBAC Login · Phone OTP · Sign Up · Account Deletion</div></div>
+              <button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+            </div>
+            ${u ? `<div style="background:#EEF2FF;border:1px solid #C7D2FE;border-radius:16px;padding:10px 14px;font-size:12px;">Signed in: <strong>${esc(u.name)}</strong> (${esc(u.role)})</div>` : ''}
+            <div class="pill-group" style="width:100%;justify-content:space-between;">
+              ${[['PASS','Password'],['OTP','Phone OTP'],['REG','Sign Up'],['PRIV','Privacy']].map(([id,l])=>`<button class="pill-tab ${activeTab===id?'active-blue':''}" style="flex:1;justify-content:center;padding:8px 6px;" onclick="openAuthModal('${id}')">${l}</button>`).join('')}
+            </div>
+
+            ${activeTab === 'PASS' ? `
+              <form onsubmit="handleShowcaseLogin(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <label class="label">Select Role Account</label>
+                <select id="authRoleSel" class="input">
+                  <option value="CUSTOMER">Customer — Priya Menon</option>
+                  <option value="RIDER">Rider — Rohan Sharma</option>
+                  <option value="HUB">Hub Staff — Karthik Nair</option>
+                  <option value="ADMIN">Admin — Ananya Verma</option>
+                </select>
+                <input id="authEmailIn" class="input" placeholder="Email or 10-digit Mobile" value="priya@Vetri Vinayaga.in" required />
+                <input type="password" class="input" placeholder="Password" value="••••••••" required />
+                <button type="submit" class="btn btn-primary">Sign In with JWT + Refresh Rotation</button>
+              </form>
+            ` : activeTab === 'OTP' ? `
+              <form onsubmit="handleShowcaseOtp(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <label class="label">10-Digit Customer Mobile (+91)</label>
+                <input id="authOtpPhone" class="input mono" maxlength="10" placeholder="9876543210" required />
+                <label class="label">6-Digit OTP</label>
+                <input id="authOtpCode" class="input mono" maxlength="6" placeholder="Enter 6-digit OTP (e.g. 482910)" required />
+                <button type="submit" class="btn btn-primary">Verify OTP &amp; Continue</button>
+              </form>
+            ` : activeTab === 'REG' ? `
+              <form onsubmit="handleShowcaseReg(event)" style="display:flex;flex-direction:column;gap:10px;">
+                <input id="regName" class="input" placeholder="Full Name" required />
+                <input id="regPhone" class="input mono" maxlength="10" placeholder="10-digit Mobile (starts 6-9)" required />
+                <input id="regEmail" type="email" class="input" placeholder="Email (optional)" />
+                <input id="regPass" type="password" class="input" placeholder="Password (min 8 chars + number)" required />
+                <button type="submit" class="btn btn-primary">Create Customer Account</button>
+              </form>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:#334155;">
+                <div style="background:#FAF8FF;border:1px solid #E5E1F2;border-radius:16px;padding:12px;">
+                  <strong>Google Play Data Safety &amp; Privacy</strong><br/>
+                  Camera is used strictly for QR scanning &amp; POD photos; GPS is used for Rider trip telemetry &amp; checkpoints. All tokens support revocation &amp; self-service deletion.
+                </div>
+                <form onsubmit="handleShowcaseDeleteAcc(event)" style="background:#FFF1F2;border:1px solid #FECDD3;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+                  <strong style="color:#9F1239;">Delete Account &amp; Anonymize PII</strong>
+                  <input id="delConfirmIn" class="input mono" placeholder="Type DELETE to confirm" required />
+                  <button type="submit" class="btn" style="background:#E11D48;color:#fff;">Permanently Delete Account</button>
+                </form>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleShowcaseLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById('authRoleSel').value;
+      const names = { CUSTOMER: 'Priya Menon', RIDER: 'Rohan Sharma', HUB: 'Karthik Nair', ADMIN: 'Ananya Verma' };
+      state.currentUser = { name: names[role], role };
+      closeModal();
+      switchRole(role);
+      showToast(`Signed in as ${names[role]} (${role})`);
+    }
+
+    function handleShowcaseOtp(e) {
+      e.preventDefault();
+      const ph = document.getElementById('authOtpPhone').value.trim();
+      const code = document.getElementById('authOtpCode').value.trim();
+      if (!/^[6-9]\d{9}$/.test(ph)) return showToast('Enter valid 10-digit Indian mobile', true);
+      if (!/^\d{6}$/.test(code)) return showToast('OTP must be 6 digits', true);
+      state.currentUser = { name: `Customer ${ph.slice(-4)}`, role: 'CUSTOMER', phone: ph };
+      closeModal();
+      switchRole('CUSTOMER');
+      showToast('OTP verified! Signed in as Customer');
+    }
+
+    function handleShowcaseReg(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const ph = document.getElementById('regPhone').value.trim();
+      const pw = document.getElementById('regPass').value;
+      if (!/^[6-9]\d{9}$/.test(ph)) return showToast('Enter valid 10-digit Indian mobile (6-9)', true);
+      if (pw.length < 8 || !/\d/.test(pw) || !/[A-Za-z]/.test(pw)) return showToast('Password needs 8+ chars with letters & numbers', true);
+      state.currentUser = { name, role: 'CUSTOMER', phone: ph };
+      closeModal();
+      switchRole('CUSTOMER');
+      showToast(`Welcome ${name}! Account created.`);
+    }
+
+    function handleShowcaseDeleteAcc(e) {
+      e.preventDefault();
+      if (document.getElementById('delConfirmIn').value.trim().toUpperCase() !== 'DELETE') {
+        return showToast('Type DELETE to confirm', true);
+      }
+      state.currentUser = null;
+      closeModal();
+      switchRole('TRACK');
+      showToast('Account deleted and personal data anonymized');
+    }
+
+    function retryWa(id) {
+      const n = state.notifications.find((x) => x.id === id);
+      if (n) { n.status = 'SENT'; n.retries += 1; showToast(`WhatsApp notification sent for ${n.trackingId}`); render(); }
+    }
+
+    function closeModal() {
+      document.getElementById('modalRoot').innerHTML = '';
+    }
+
+    // =========================================================================
+    // 6. MAIN RENDER LOOP
+    // =========================================================================
+    function render() {
+      const roles = [
+        ['TRACK', 'Track', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>'],
+        ['CUSTOMER', 'Book', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>'],
+        ['RIDER', 'Rider', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>'],
+        ['HUB', 'Hub', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>'],
+        ['ADMIN', 'Admin', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'],
+      ];
+
+      const authBtn = document.getElementById('authBtn');
+      if (authBtn) {
+        authBtn.textContent = state.currentUser ? `${state.currentUser.name.split(' ')[0]} · Account` : 'Sign In';
+      }
+
+      const railEl = document.getElementById('desktopRail');
+      if (railEl) {
+        railEl.innerHTML = roles
+          .map(([id, lbl, icon]) => `
+            <button class="m3-rail-btn ${state.activeRole === id ? 'active' : ''}" onclick="switchRole('${id}')">
+              <div class="m3-rail-pill">${icon}</div>
+              <span class="m3-rail-lbl">${lbl}</span>
+            </button>
+          `).join('');
+      }
+
+      document.getElementById('mobileNav').innerHTML = roles
+        .map(([id, lbl, icon]) => `
+          <button onclick="switchRole('${id}')" style="background:none;border:none;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;color:${state.activeRole === id ? 'var(--m3-on-primary-container)' : 'var(--m3-on-surface-variant)'};">
+            <div style="width:52px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:${state.activeRole === id ? 'var(--m3-primary-container)' : 'transparent'};transition:all 0.3s var(--spring);">
+              ${icon}
+            </div>
+            <span style="font-size:10.5px;font-weight:${state.activeRole === id ? '800' : '600'};">${lbl}</span>
+          </button>
+        `).join('');
+
+      const root = document.getElementById('appRoot');
+      if (state.activeRole === 'TRACK') root.innerHTML = renderTrackView();
+      else if (state.activeRole === 'CUSTOMER') { root.innerHTML = renderCustomerView(); updateBookingPreview(); }
+      else if (state.activeRole === 'RIDER') root.innerHTML = renderRiderView();
+      else if (state.activeRole === 'HUB') root.innerHTML = renderHubView();
+      else root.innerHTML = renderAdminView();
+    }
+
+    render();
+  </script>
+</body>
+</html>
